@@ -301,6 +301,17 @@ _TRAILERS = screen(
 	keys=("red", "green"),
 )
 
+_GALLERY_STRIP = "\n\t".join(pixmap(f"thumb{i}", 60 + i * 202, 892, 178, 100, 1) for i in range(9))
+
+_GALLERY = screen(
+	panel(40, 115, 1840, 720),
+	pixmap("cover", 50, 125, 1820, 700),
+	label("info", 60, 842, 1800, 40, 26, C_TEXT, NOWRAP),
+	f'<eLabel position="864,887" size="186,110" backgroundColor="{C_ACCENT}" zPosition="0"/>',
+	_GALLERY_STRIP,
+	keys=("red", "green", "yellow"),
+)
+
 RAW_SKINS = {
 	"TmdbScreen": _SEARCH,
 	"TmdbScreenMovie": _MOVIE,
@@ -309,6 +320,7 @@ RAW_SKINS = {
 	"TmdbScreenSeason": _SEASON,
 	"TmdbScreenReviews": _REVIEWS,
 	"TmdbScreenTrailers": _TRAILERS,
+	"TmdbScreenGallery": _GALLERY,
 }
 
 _CACHE = {}

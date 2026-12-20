@@ -65,6 +65,7 @@ MOVIE = "movie"
 TV = "tv"
 PERSON = "person"
 CAST_SLOTS = 7
+THUMB_SLOTS = 9
 
 # list modes
 DEFAULT = 0
@@ -102,6 +103,7 @@ T_FAIL = _("No results found, or does not respond!")
 T_NO_DESCRIPTION = _("No description available.")
 T_EDIT = _("Edit search")
 T_TRAILERS = _("Trailers")
+T_IMAGES = _("Images")
 T_REVIEWS = _("Reviews")
 T_CAST = _("Cast")
 T_CREW = _("Crew")
@@ -113,6 +115,9 @@ T_EXPAND = _("Expand")
 T_COLLAPSE = _("Collapse")
 T_PLAY = _("Show Trailer")
 T_RATING = _("Rating:")
+T_NEXT_IMAGE = _("Next image")
+T_PREV_IMAGE = _("Previous image")
+T_KINDS = _("Backdrops / posters / logos")
 T_FILMOGRAPHY = _("List shows as search results")
 T_EXPAND_SEASON = _("Expand/collapse season")
 
@@ -860,6 +865,7 @@ class TmdbScreenMovie(TmdbBase):
 			"play": (self.play_first, T_PLAY),
 			"1": (self.open_cast, T_CAST),
 			"2": (self.open_trailers, T_TRAILERS),
+			"3": (self.open_gallery, T_IMAGES),
 			"4": (self.open_reviews, T_REVIEWS),
 			"5": (self.key_five, f"{T_SEASONS} / {T_RECOMMENDATIONS}"),
 		})
@@ -881,7 +887,7 @@ class TmdbScreenMovie(TmdbBase):
 		self.onLayoutFinish.append(self.start)
 
 	def start(self):
-		self["hint"].setText(_("INFO: reviews   5: more"))
+		self["hint"].setText(_("INFO: reviews   3: images   5: more"))
 		self.set_status(status(T_LOADING))
 		self.show_pic("cover", self.cover_name)
 		self.show_backdrop(self.backdrop)
@@ -993,6 +999,9 @@ class TmdbScreenMovie(TmdbBase):
 	def open_cast(self):
 		self.session.open(TmdbScreenCast, self.mname, self.item_id, self.media)
 
+	def open_gallery(self):
+		self.session.open(TmdbScreenGallery, self.mname, self.item_id, self.media)
+
 	def open_reviews(self):
 		self.session.open(TmdbScreenReviews, self.mname, self.item_id, self.media)
 
@@ -1006,7 +1015,7 @@ class TmdbScreenMovie(TmdbBase):
 			self.open_seasons()
 
 	def menu(self):
-		options = [(T_TRAILERS, "trailers"), (T_REVIEWS, "reviews"), (T_CAST, "cast")]
+		options = [(T_TRAILERS, "trailers"), (T_IMAGES, "gallery"), (T_REVIEWS, "reviews"), (T_CAST, "cast")]
 		if not self.movie:
 			options.append((T_SEASONS, "seasons"))
 		options += [(T_RECOMMENDATIONS, "recommendations"), (_("Similar"), "similar")]
@@ -1022,7 +1031,7 @@ class TmdbScreenMovie(TmdbBase):
 		if choice is None:
 			return
 		actions = {
-			"trailers": self.open_trailers, "reviews": self.open_reviews,
+			"trailers": self.open_trailers, "gallery": self.open_gallery, "reviews": self.open_reviews,
 			"cast": self.open_cast, "seasons": self.open_seasons, "txt": self.create_txt, "eit": self.delete_eit,
 			"cover": self.save_cover, "backdrop": self.save_backdrop, "all": self.save_all,
 		}
@@ -1581,6 +1590,118 @@ class TmdbScreenTrailers(TmdbBase):
 		video = self.current()
 		if video:
 			self.play_video(video, f"{self.mname} - {video['name']}")
+
+
+# ============================================================================
+# Image gallery
+# ============================================================================
+class TmdbScreenGallery(TmdbBase):
+	skin = get_skin("TmdbScreenGallery")
+	KINDS = ("backdrops", "posters", "logos")
+
+	def __init__(self, session, mname, fid, media):
+		TmdbBase.__init__(self, session, [f"thumb{i}" for i in range(THUMB_SLOTS)])
+		self.mname = mname
+		self.item_id = str(fid)
+		self.media = media
+		self.images = {}
+		self.kind = "backdrops"
+		self.index = 0
+		self.set_actions({
+			"left": (self.prev_image, T_PREV_IMAGE),
+			"right": (self.next_image, T_NEXT_IMAGE),
+			"up": (self.prev_image, T_PREV_IMAGE),
+			"down": (self.next_image, T_NEXT_IMAGE),
+			"ok": (self.next_image, T_NEXT_IMAGE),
+			"nextBouquet": (self.jump_back, _("Back 9 images")),
+			"prevBouquet": (self.jump_forward, _("Forward 9 images")),
+			"green": (self.next_kind, T_KINDS),
+			"yellow": (self.prev_kind, T_KINDS),
+		})
+		self["info"] = Label("")
+		self.names = {"backdrops": _("Backdrops"), "posters": _("Posters"), "logos": _("Logos")}
+		self.onLayoutFinish.append(self.start)
+
+	def start(self):
+		self["hint"].setText(_("< >: image   CH+/-: 9 images"))
+		self.set_status(f"{self.mname} - {T_IMAGES}")
+		self.show_backdrop()
+		self.run_bg(self.fetch, self.got_data, lang())
+
+	def fetch(self, language):
+		return api_get(media_path(self.media, self.item_id, "images"), include_image_language=f"{language},en,null")
+
+	def got_data(self, data, error):
+		if error or data is None:
+			self.fail(error)
+			return
+		self.images = td.parse_images(data)
+		self.kind = next((k for k in self.KINDS if self.images.get(k)), "backdrops")
+		self.show_current()
+
+	def kind_items(self):
+		return self.images.get(self.kind, [])
+
+	def show_current(self):
+		items = self.kind_items()
+		others = [k for k in self.KINDS if k != self.kind]
+		self["key_green"].setText(self.names[others[0]])
+		self["key_yellow"].setText(self.names[others[1]])
+		if not items:
+			self["info"].setText(_("No images."))
+			self.show_pic("cover", None)
+			self.show_thumbs()
+			return
+		self.index %= len(items)
+		image = items[self.index]
+		lang_text = image["lang"] or "-"
+		self["info"].setText(f"{self.names[self.kind]}  {self.index + 1}/{len(items)}   |   {image['width']} x {image['height']}   |   {_('Language:')} {lang_text}   |   {T_RATING} {image['vote']:.1f}")
+		size = "w1280" if self.kind == "backdrops" else "w780"
+		name = f"{TEMP_DIR}img-{size}-{basename(image['path'])}"
+		self.fetch_pic("cover", td.image_url(image["path"], size), name, None, lambda: self.kind_items() and self.kind_items()[self.index] is image)
+		self.show_thumbs()
+
+	def show_thumbs(self):
+		items = self.kind_items()
+		half = THUMB_SLOTS // 2
+		size = "w300" if self.kind == "backdrops" else "w185"
+		for slot in range(THUMB_SLOTS):
+			pos = self.index + slot - half
+			widget = f"thumb{slot}"
+			if items and 0 <= pos < len(items):
+				path = items[pos]["path"]
+				self.fetch_pic(widget, td.image_url(path, size), f"{TEMP_DIR}img-{size}-{basename(path)}")
+			else:
+				self.show_pic(widget, None)
+
+	def step(self, delta):
+		if self.kind_items():
+			self.index = max(0, min(len(self.kind_items()) - 1, self.index + delta))
+			self.show_current()
+
+	def next_image(self):
+		self.step(1)
+
+	def prev_image(self):
+		self.step(-1)
+
+	def jump_forward(self):
+		self.step(THUMB_SLOTS)
+
+	def jump_back(self):
+		self.step(-THUMB_SLOTS)
+
+	def switch_kind(self, delta):
+		position = self.KINDS.index(self.kind)
+		self.kind = self.KINDS[(position + delta) % len(self.KINDS)]
+		self.index = 0
+		self.show_current()
+
+	def next_kind(self):
+		self.switch_kind(1)
+
+	def prev_kind(self):
+		self.switch_kind(-1)
 
 
 # backwards compatible names (other plugins import these)
