@@ -92,11 +92,6 @@ colorHighlight = "\\c00fff000"
 NO_DESCRIPTION = _("No description available.")
 
 
-def debug(s, flag="a"):  # pass
-	with open("/usr/lib/enigma2/python/Plugins/Extensions/tmdb/debug.txt", flag) as f:
-		f.write(f"{s}\n")
-
-
 def cleanText(text):
 	cutlist = ['x264', '720p', '1080p', '1080i', 'PAL', 'GERMAN', 'ENGLiSH', 'WS',
 				'DVDRiP', 'UNRATED', 'RETAIL', 'Web-DL', 'DL', 'LD', 'MiC', 'MD', 'DVDR',
