@@ -421,7 +421,7 @@ class tmdbScreen(Screen, HelpableScreen, CoverHelper):
 				if date == ", ":
 					date = ""
 
-				mediasubst = _("Movie") if media == "movie" else _("Series")
+				mediasubst = {"movie": _("Movie"), "person": _("Person")}.get(media, _("Series"))
 				title = f"{title} ({mediasubst}{date})"
 
 				if 'poster_path' in IDs:
@@ -562,7 +562,10 @@ class tmdbScreen(Screen, HelpableScreen, CoverHelper):
 				fid = check[3]
 				self.covername = f"{tempDir}{media}-{fid}.jpg"
 				self.url_backdrop = check[4]
-				self.session.open(tmdbScreenMovie, title, media, self.covername, fid, self.saveFilename, self.url_backdrop)
+				if media == "person":
+					self.session.open(tmdbScreenPerson, self.covername, fid, self.id, media)
+				else:
+					self.session.open(tmdbScreenMovie, title, media, self.covername, fid, self.saveFilename, self.url_backdrop)
 		except Exception as e:
 			print(f"[TMDB] ok error: {e}")
 
