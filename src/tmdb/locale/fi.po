@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tmdb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-19 16:18+0200\n"
+"POT-Creation-Date: 2026-12-20 10:59+0000\n"
 "PO-Revision-Date: 2026-05-23 09:30+0300\n"
 "Last-Translator: orlandox\n"
 "Language-Team: orlandox\n"
@@ -13,35 +13,77 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: ../tmdb.py:623
+#: ../setup.xml
+msgid "'intern' uses the built-in key. You can enter your own v3 API key or v4 read access token from themoviedb.org"
+msgstr ""
+
+#: ../tmdb.py:1626
+msgid "< >: image   CH+/-: 9 images"
+msgstr ""
+
+#: ../tmdb.py:135
+msgid "Aired"
+msgstr ""
+
+#: ../tmdb.py:136
+#, fuzzy
+msgid "Author"
+msgstr "Tekijä:"
+
+#: ../tmdb.py:873
 msgid "Author:"
 msgstr "Tekijä:"
 
-#: ../setup.xml
-msgid "Backdrop Resolution"
-msgstr "Taustan resoluutio"
+#: ../tmdb.py:1616
+msgid "Back 9 images"
+msgstr ""
 
 #: ../setup.xml
 msgid "Backdrop Resolution:"
 msgstr "Taustan resoluutio:"
 
-#: ../tmdb.py:1018
+#: ../tmdb.py:1091
 msgid "Backdrop saved!"
 msgstr "Tausta tallennettu!"
 
-#: ../tmdb.py:341
-msgid "Best rated movies"
-msgstr "Parhaiksi arvioidut elokuvat"
+#: ../tmdb.py:1622
+#, fuzzy
+msgid "Backdrops"
+msgstr "Tausta tallennettu!"
 
-#: ../tmdb.py:1350
+#: ../tmdb.py:120
+msgid "Backdrops / posters / logos"
+msgstr ""
+
+#: ../tmdb.py:585
+msgid "Best rated movies"
+msgstr ""
+
+#: ../tmdb.py:587
+msgid "Best rated series"
+msgstr ""
+
+#: ../tmdb.py:137
 msgid "Birthplace"
 msgstr "Syntymäpaikka"
 
-#: ../tmdb.py:1348
+#: ../tmdb.py:136
 msgid "Born"
 msgstr "Syntynyt"
 
-#: ../tmdb.py:590 ../tmdb.py:597 ../tmdb.py:627 ../tmdb.py:764
+#: ../tmdb.py:134
+msgid "Budget"
+msgstr ""
+
+#: ../tmdb.py:635
+msgid "CH+/-  < >: page   MENU: setup"
+msgstr ""
+
+#: ../tmdb.py:113
+msgid "CH+/-: scroll text"
+msgstr ""
+
+#: ../tmdb.py:108
 msgid "Cast"
 msgstr "Näyttelijät"
 
@@ -53,21 +95,30 @@ msgstr "Tarkista SSL-sertifikaatti"
 msgid "Check SSL certificate:"
 msgstr "Tarkista SSL-sertifikaatti:"
 
-#: ../tmdb.py:300
+#: ../tmdb.py:616 ../tmdb.py:644
 msgid "Choose a movie list"
 msgstr "Valitse elokuvaluettelo"
 
-#: ../tmdb.py:1199 ../tmdb.py:1551
+#: ../tmdb.py:115
 msgid "Collapse"
 msgstr "Kutista"
 
-#: ../tmdb.py:619
+#: ../tmdb.py:112
+#, fuzzy
+msgid "Collection"
+msgstr "Valinta ylös"
+
+#: ../tmdb.py:872
 msgid "Countries:"
 msgstr "Maat:"
 
 #: ../setup.xml
-msgid "Cover Resolution"
-msgstr "Kannen resoluutio"
+msgid "Country (age rating / streaming):"
+msgstr ""
+
+#: ../setup.xml
+msgid "Country used for the age rating, the local release date and the streaming providers"
+msgstr ""
 
 #: ../setup.xml
 msgid "Cover Resolution:"
@@ -81,283 +132,422 @@ msgstr "Kannen ja taustan resoluutio"
 msgid "Cover and Backdrop Resolution:"
 msgstr "Kannen ja taustan resoluutio:"
 
-#: ../tmdb.py:1000
+#: ../tmdb.py:1088
 msgid "Cover saved!"
 msgstr "Kansi tallennettu!"
 
-#: ../tmdb.py:779
+#: ../tmdb.py:875
+msgid "Created by:"
+msgstr ""
+
+#: ../tmdb.py:109
 msgid "Crew"
 msgstr "Henkilöstö"
 
-#: ../tmdb.py:336
+#: ../tmdb.py:582
 msgid "Current movies in cinemas"
-msgstr "Tämänhetkiset elokuvat elokuvateattereissa"
+msgstr ""
 
-#: ../tmdb.py:449
-msgid "Data not found!"
-msgstr "Tietoja ei löydy!"
-
-#: ../tmdb.py:650
+#: ../tmdb.py:1026
 msgid "Delete movie EIT file"
 msgstr "Poista elokuvan EIT-tiedosto"
 
-#: ../tmdb.py:307 ../tmdb.py:1074 ../tmdb.py:1197
+#: ../tmdb.py:623 ../tmdb.py:1138
 msgid "Details"
 msgstr "Yksityiskohdat"
 
-#: ../tmdb.py:1448
-msgid "Details down"
-msgstr "Yksityiskohdat alas"
-
-#: ../tmdb.py:1449
-msgid "Details up"
-msgstr "Yksityiskohdat ylös"
-
-#: ../tmdb.py:1352
+#: ../tmdb.py:137
 msgid "Died"
 msgstr "Kuollut"
 
-#: ../tmdb.py:621
+#: ../tmdb.py:135
+#, fuzzy
+msgid "Director"
+msgstr "Ohjaaja:"
+
+#: ../tmdb.py:873
 msgid "Director:"
 msgstr "Ohjaaja:"
 
-#: ../tmdb.py:1039
+#: ../setup.xml
+msgid "Download and show the background image (disable on slow boxes)"
+msgstr ""
+
+#: ../tmdb.py:1110
 msgid "EIT file deleted!"
 msgstr "EIT-tiedosto poistettu!"
 
-#: ../tmdb.py:299 ../tmdb.py:302 ../tmdb.py:308
+#: ../tmdb.py:104
 msgid "Edit search"
 msgstr "Muokkaa hakua"
 
-#: ../tmdb.py:290 ../tmdb.py:297 ../tmdb.py:306 ../tmdb.py:335 ../tmdb.py:591
-#: ../tmdb.py:596 ../tmdb.py:626 ../tmdb.py:1061 ../tmdb.py:1066
-#: ../tmdb.py:1073 ../tmdb.py:1272 ../tmdb.py:1277 ../tmdb.py:1283
-#: ../tmdb.py:1445 ../tmdb.py:1452 ../tmdb.py:1460 ../tmdb.py:1633
-#: ../tmdb.py:1640 ../tmdb.py:1645
+#: ../tmdb.py:132
+#, fuzzy
+msgid "Episodes"
+msgstr "{n} jakso"
+
+#: ../tmdb.py:93
 msgid "Exit"
 msgstr "Poistu"
 
-#: ../tmdb.py:1199 ../tmdb.py:1461 ../tmdb.py:1551
+#: ../tmdb.py:114
 msgid "Expand"
 msgstr "Laajenna"
 
-#: ../tmdb.py:1444 ../tmdb.py:1453
+#: ../tmdb.py:122
 msgid "Expand/collapse season"
 msgstr "Laajenna/kutista kausi"
 
-#: ../tmdb.py:1326
-msgid "Female"
-msgstr "Naispuolinen"
+#: ../tmdb.py:1261
+msgid "Filmography"
+msgstr ""
 
-#: ../tmdb.py:599
-msgid "File operations"
-msgstr "Tiedostotoiminnot"
+#: ../tmdb.py:1617
+msgid "Forward 9 images"
+msgstr ""
 
-#: ../tmdb.py:1354
-msgid "Gender"
-msgstr "Sukupuoli"
-
-#: ../tmdb.py:607
+#: ../tmdb.py:872
 msgid "Genre:"
 msgstr "Laji:"
 
-#: ../tmdb.py:1402
+#: ../tmdb.py:136
+msgid "Guest stars"
+msgstr ""
+
+#: ../tmdb.py:890
+msgid "INFO: reviews   3: images   5: more"
+msgstr ""
+
+#: ../tmdb.py:106
+msgid "Images"
+msgstr ""
+
+#: ../setup.xml
+msgid "Include adult content"
+msgstr ""
+
+#: ../setup.xml
+msgid "Include adult content in the search results"
+msgstr ""
+
+#: ../tmdb.py:873
+msgid "Info:"
+msgstr ""
+
+#: ../tmdb.py:940
+msgid "Keywords"
+msgstr ""
+
+#: ../tmdb.py:1295
 msgid "Known acting credits"
 msgstr "Tunnetut näyttelijäntyöt"
 
-#: ../tmdb.py:1329
-msgid "Known as: "
+#: ../tmdb.py:137
+#, fuzzy
+msgid "Known for"
+msgstr "Tunnetaan nimellä: "
+
+#: ../tmdb.py:761
+#, fuzzy
+msgid "Known for:"
 msgstr "Tunnetaan nimellä: "
 
 #: ../setup.xml
-msgid "Language"
-msgstr "Kieli"
+msgid "Language used for titles, descriptions and trailers"
+msgstr ""
 
-#: ../tmdb.py:316 ../setup.xml
+#: ../tmdb.py:628 ../setup.xml
 msgid "Language:"
 msgstr "Kieli:"
 
-#: ../tmdb.py:1284
-msgid "List"
-msgstr "Lista"
+#: ../tmdb.py:133
+#, fuzzy
+msgid "Last episode"
+msgstr "{n} jakso"
 
-#: ../tmdb.py:1278
+#: ../tmdb.py:121
 msgid "List shows as search results"
 msgstr "Lista näkyy hakutuloksina"
 
-#: ../tmdb.py:305 ../tmdb.py:605 ../tmdb.py:681 ../tmdb.py:1072 ../tmdb.py:1095
-#: ../tmdb.py:1132 ../tmdb.py:1281 ../tmdb.py:1304 ../tmdb.py:1458
-#: ../tmdb.py:1477 ../tmdb.py:1492 ../tmdb.py:1643 ../tmdb.py:1660
+#: ../tmdb.py:625
+#, fuzzy
+msgid "Lists"
+msgstr "Lista"
+
+#: ../tmdb.py:553
+#, fuzzy
+msgid "Loading trailer..."
+msgstr "Lataan..."
+
+#: ../tmdb.py:100
 msgid "Loading..."
 msgstr "Lataan..."
 
-#: ../tmdb.py:310 ../tmdb.py:630 ../tmdb.py:1076
+#: ../tmdb.py:1622
+msgid "Logos"
+msgstr ""
+
+#: ../tmdb.py:380
 msgid "MENU"
 msgstr "MENU"
 
-#: ../tmdb.py:1326
-msgid "Male"
-msgstr "Miespuolinen"
-
-#: ../tmdb.py:309 ../tmdb.py:629
+#: ../tmdb.py:862 ../tmdb.py:886
 msgid "More"
 msgstr "Lisää"
 
-#: ../tmdb.py:411
+#: ../tmdb.py:142
 msgid "Movie"
 msgstr "Elokuva"
 
-#: ../tmdb.py:1030
+#: ../tmdb.py:1103
 msgid "Movie description saved!"
 msgstr "Elokuvan kuvaus tallennettu!"
 
-#: ../tmdb.py:331 ../tmdb.py:453
+#: ../tmdb.py:875
+msgid "Network:"
+msgstr ""
+
+#: ../tmdb.py:133
+#, fuzzy
+msgid "Next episode"
+msgstr "{n} jakso"
+
+#: ../tmdb.py:118
+msgid "Next image"
+msgstr ""
+
+#: ../tmdb.py:621
+msgid "Next list page / overview down"
+msgstr ""
+
+#: ../tmdb.py:618
+msgid "Next result page"
+msgstr ""
+
+#: ../tmdb.py:1311
+#, fuzzy
+msgid "No acting credits found"
+msgstr "Tunnetut näyttelijäntyöt"
+
+#: ../tmdb.py:103
+#, fuzzy
+msgid "No description available."
+msgstr "Elokuvan kuvaus tallennettu!"
+
+#: ../tmdb.py:1651
+msgid "No images."
+msgstr ""
+
+#: ../tmdb.py:1510
+#, fuzzy
+msgid "No rating"
+msgstr "Arvosana:"
+
+#: ../tmdb.py:729
 #, python-format
 msgid "No results for %s"
 msgstr "Ei tuloksia haulle: %s"
 
-#: ../tmdb.py:1165
+#: ../tmdb.py:101
 msgid "No results found"
 msgstr "Tuloksia ei löytynyt"
 
-#: ../tmdb.py:385 ../tmdb.py:710 ../tmdb.py:1105 ../tmdb.py:1125
-#: ../tmdb.py:1167 ../tmdb.py:1309 ../tmdb.py:1413 ../tmdb.py:1485
-#: ../tmdb.py:1526 ../tmdb.py:1669 ../tmdb.py:1696
+#: ../tmdb.py:102
 msgid "No results found, or does not respond!"
 msgstr "Ei tuloksia tai ei vastaa!"
 
-#: ../tmdb.py:1694
-msgid "No reviews."
-msgstr "Ei arvosteluja."
-
-#: ../tmdb.py:1326
-msgid "Non-binary"
-msgstr "Ei-binäärinen"
-
-#: ../tmdb.py:314
+#: ../tmdb.py:1499
+#, python-format
 msgid ""
-"Original\n"
-"Title:"
+"No reviews for %s yet.\n"
+"\n"
+"TMDB reviews are written by its users, mostly in English."
+msgstr ""
+
+#: ../tmdb.py:979 ../tmdb.py:1565
+msgid "No trailer available."
+msgstr ""
+
+#: ../tmdb.py:1583
+msgid "Official"
+msgstr ""
+
+#: ../setup.xml
+msgid "Open the details directly when the search finds only one result"
+msgstr ""
+
+#: ../tmdb.py:628 ../tmdb.py:761
+#, fuzzy
+msgid "Original title:"
 msgstr ""
 "Alkuperäinen\n"
 "nimi:"
 
-#: ../tmdb.py:293
-msgid "Overview down or next list page"
-msgstr "Yleiskatsaus alas tai seuraavalle listasivulle"
-
-#: ../tmdb.py:294
-msgid "Overview up or previous list page"
-msgstr "Yleiskatsaus ylös tai edelliselle listasivulle"
-
-#: ../tmdb.py:296 ../tmdb.py:595 ../tmdb.py:1064 ../tmdb.py:1276
-#: ../tmdb.py:1450 ../tmdb.py:1638
+#: ../tmdb.py:98
 msgid "Page down"
 msgstr "Sivu alas"
 
-#: ../tmdb.py:295 ../tmdb.py:594 ../tmdb.py:1065 ../tmdb.py:1275
-#: ../tmdb.py:1451 ../tmdb.py:1639
+#: ../tmdb.py:97
 msgid "Page up"
 msgstr "Sivu ylös"
 
-#: ../tmdb.py:338
+#: ../tmdb.py:142
+msgid "Person"
+msgstr ""
+
+#: ../tmdb.py:1540
+msgid "Play"
+msgstr ""
+
+#: ../tmdb.py:584
 msgid "Popular movies"
-msgstr "Suosittuja elokuvia"
+msgstr ""
 
-#: ../tmdb.py:1358
-msgid "Popularity"
-msgstr "Suosio"
+#: ../tmdb.py:586
+msgid "Popular series"
+msgstr ""
 
-#: ../tmdb.py:318
+#: ../tmdb.py:1622
+msgid "Posters"
+msgstr ""
+
+#: ../tmdb.py:119
+msgid "Previous image"
+msgstr ""
+
+#: ../tmdb.py:620
+msgid "Previous list page / overview up"
+msgstr ""
+
+#: ../tmdb.py:619
+msgid "Previous result page"
+msgstr ""
+
+#: ../tmdb.py:135
+#, fuzzy
+msgid "Rating"
+msgstr "Arvosana:"
+
+#: ../tmdb.py:117
 msgid "Rating:"
 msgstr "Arvosana:"
 
-#: ../tmdb.py:340
+#: ../tmdb.py:111 ../tmdb.py:591
 msgid "Recommendations"
 msgstr "Suositukset"
 
-#: ../tmdb.py:278 ../tmdb.py:443 ../tmdb.py:451
-#, python-format
-msgid "Results for %s"
-msgstr "Tulokset: %s"
+#: ../tmdb.py:628 ../tmdb.py:872
+msgid "Release:"
+msgstr ""
 
-#: ../tmdb.py:1636
-msgid "Review down"
-msgstr "Arvostelu alas"
+#: ../tmdb.py:134
+msgid "Rent/Buy"
+msgstr ""
 
-#: ../tmdb.py:1637
-msgid "Review up"
-msgstr "Arvostelu ylös"
+#: ../setup.xml
+msgid "Resolution of the backdrop saved next to the recording"
+msgstr ""
 
-#: ../tmdb.py:601
+#: ../setup.xml
+msgid "Resolution of the cover saved next to the recording"
+msgstr ""
+
+#: ../tmdb.py:134
+msgid "Revenue"
+msgstr ""
+
+#: ../tmdb.py:107
 msgid "Reviews"
 msgstr "Arvostelut"
 
-#: ../tmdb.py:615
+#: ../tmdb.py:872
 msgid "Runtime:"
 msgstr "Kesto:"
 
-#: ../tmdb.py:652
+#: ../tmdb.py:1027
+#, fuzzy
+msgid "Save description + cover + backdrop"
+msgstr "Tallenna elokuvan tausta"
+
+#: ../tmdb.py:1027
 msgid "Save movie backdrop"
 msgstr "Tallenna elokuvan tausta"
 
-#: ../tmdb.py:651
+#: ../tmdb.py:1026
 msgid "Save movie cover"
 msgstr "Tallenna elokuvan kansi"
 
-#: ../tmdb.py:649
+#: ../tmdb.py:1026
 msgid "Save movie description"
 msgstr "Tallenna elokuvan kuvaus"
 
-#: ../tmdb.py:359
+#: ../tmdb.py:662
 #, python-format
 msgid "Search for %s ..."
 msgstr "Etsi %s ..."
 
-#: ../tmdb.py:555
+#: ../tmdb.py:817
 msgid "Search for Movie:"
 msgstr "Etsi elokuva:"
 
-#: ../tmdb.py:837
+#: ../tmdb.py:132
 msgid "Season"
 msgstr "Kausi"
 
-#: ../tmdb.py:598 ../tmdb.py:628 ../tmdb.py:839
+#: ../tmdb.py:110
 msgid "Seasons"
 msgstr "Kaudet"
 
-#: ../tmdb.py:940
-msgid "Select Video"
-msgstr "Valitse video"
+#: ../tmdb.py:875
+#, fuzzy
+msgid "Seasons:"
+msgstr "Kaudet"
 
-#: ../tmdb.py:292 ../tmdb.py:593 ../tmdb.py:1062 ../tmdb.py:1274
-#: ../tmdb.py:1447 ../tmdb.py:1635
+#: ../tmdb.py:652
+msgid "Select a movie or series first"
+msgstr ""
+
+#: ../tmdb.py:96
 msgid "Selection down"
 msgstr "Valinta alas"
 
-#: ../tmdb.py:291 ../tmdb.py:592 ../tmdb.py:1063 ../tmdb.py:1273
-#: ../tmdb.py:1446 ../tmdb.py:1634
+#: ../tmdb.py:95
 msgid "Selection up"
 msgstr "Valinta ylös"
 
-#: ../tmdb.py:411
+#: ../tmdb.py:142
 msgid "Series"
 msgstr "Sarja"
 
-#: ../plugin.py:91
+#: ../tmdb.py:589
+msgid "Series airing today"
+msgstr ""
+
+#: ../tmdb.py:588
+msgid "Series on the air"
+msgstr ""
+
+#: ../plugin.py:128
 msgid "Settings for The Movie Database."
 msgstr "The Movie Database -asetukset."
 
-#: ../tmdb.py:301 ../tmdb.py:600 ../tmdb.py:1068 ../tmdb.py:1069
-#: ../tmdb.py:1075 ../tmdb.py:1454 ../tmdb.py:1455 ../tmdb.py:1462
+#: ../tmdb.py:94
 msgid "Setup"
 msgstr "Asetukset"
 
-#: ../tmdb.py:602
+#: ../tmdb.py:116
 msgid "Show Trailer"
 msgstr "Näytä traileri"
 
-#: ../tmdb.py:289 ../tmdb.py:298 ../tmdb.py:1060 ../tmdb.py:1067
+#: ../setup.xml
+msgid "Show backdrop images"
+msgstr ""
+
+#: ../setup.xml
+msgid "Show cast photos"
+msgstr ""
+
+#: ../tmdb.py:99
 msgid "Show details"
 msgstr "Näytä yksityiskohdat"
 
@@ -365,21 +555,31 @@ msgstr "Näytä yksityiskohdat"
 msgid "Show details if single result"
 msgstr "Näytä tiedot, jos tulos on yksi"
 
-#: ../plugin.py:23 ../tmdb.py:70
-msgid "Show movie details from TMDB"
-msgstr "Näytä elokuvan tiedot TMDB:stä"
+#: ../setup.xml
+msgid "Show the photos of the main actors in the details screen"
+msgstr ""
 
-#: ../tmdb.py:339
+#: ../tmdb.py:1021
+#, fuzzy
+msgid "Similar"
+msgstr "Samanlaisia elokuvia"
+
+#: ../tmdb.py:590
+#, fuzzy
 msgid "Similar movies"
 msgstr "Samanlaisia elokuvia"
 
-#: ../tmdb.py:625
+#: ../tmdb.py:941
+msgid "Spoken languages"
+msgstr ""
+
+#: ../tmdb.py:873
+msgid "Streaming:"
+msgstr ""
+
+#: ../tmdb.py:873
 msgid "Studio:"
 msgstr "Studio:"
-
-#: ../setup.xml
-msgid "TMDB API Key"
-msgstr "TMDB API-avain"
 
 #: ../setup.xml
 msgid "TMDB API Key:"
@@ -389,64 +589,58 @@ msgstr "TMDB API-avain:"
 msgid "TMDB Settings"
 msgstr "TMDB asetukset"
 
-#: ../plugin.py:88 ../plugin.py:89 ../plugin.py:90
+#: ../plugin.py:21
 msgid "TMDB search"
 msgstr "TMDB-haku"
 
-#: ../plugin.py:91
+#: ../plugin.py:128
 msgid "TMDB settings"
 msgstr "TMDB-asetukset"
 
-#: ../tmdb.py:278 ../tmdb.py:305 ../tmdb.py:331 ../tmdb.py:359 ../tmdb.py:385
-#: ../tmdb.py:441 ../tmdb.py:443 ../tmdb.py:449 ../tmdb.py:451 ../tmdb.py:453
-#: ../tmdb.py:605 ../tmdb.py:681 ../tmdb.py:710 ../tmdb.py:1072 ../tmdb.py:1095
-#: ../tmdb.py:1105 ../tmdb.py:1125 ../tmdb.py:1132 ../tmdb.py:1165
-#: ../tmdb.py:1167 ../tmdb.py:1281 ../tmdb.py:1304 ../tmdb.py:1309
-#: ../tmdb.py:1413 ../tmdb.py:1458 ../tmdb.py:1477 ../tmdb.py:1485
-#: ../tmdb.py:1492 ../tmdb.py:1526 ../tmdb.py:1643 ../tmdb.py:1660
-#: ../tmdb.py:1669 ../tmdb.py:1696
-msgid "TMDB: "
-msgstr "TMDB: "
+#: ../plugin.py:70
+#, python-format
+msgid ""
+"TMDB: missing dependency (%s).\n"
+"Install it with:\n"
+"opkg update && opkg install python3-requests python3-pillow"
+msgstr ""
 
-#: ../plugin.py:90
+#: ../plugin.py:126
 msgid "The Movie Database gives detailed information about the selected program or movie."
 msgstr "Elokuvatietokanta antaa yksityiskohtaisia tietoja valitusta ohjelmasta tai elokuvasta."
 
-#: ../tmdb.py:337
+#: ../plugin.py:127
+msgid "The Movie Database: search, trending, cinema, series"
+msgstr ""
+
+#: ../tmdb.py:548
+msgid ""
+"To play trailers install yt-dlp:\n"
+"opkg install python3-yt-dlp"
+msgstr ""
+
+#: ../tmdb.py:560
+msgid "Trailer could not be played."
+msgstr ""
+
+#: ../tmdb.py:1544
+msgid "Trailer: install yt-dlp"
+msgstr ""
+
+#: ../tmdb.py:105
+#, fuzzy
+msgid "Trailers"
+msgstr "Näytä traileri"
+
+#: ../tmdb.py:581 ../tmdb.py:604
+msgid "Trending today"
+msgstr ""
+
+#: ../tmdb.py:583
 msgid "Upcoming movies"
-msgstr "Tulevia elokuvia"
+msgstr ""
 
-#: ../tmdb.py:815
-msgid "Various"
-msgstr "Useita"
-
-#: ../tmdb.py:612
-msgid "Votes:"
-msgstr "Äänet:"
-
-#: ../tmdb.py:617
-msgid "Year:"
-msgstr "Vuosi:"
-
-#: ../tmdb.py:441
-msgid "page "
-msgstr "sivu "
-
-#: ../tmdb.py:828
-#, python-brace-format
-msgid "{n} Episode"
-msgid_plural "{n} Episodes"
-msgstr[0] "{n} jakso"
-msgstr[1] "{n} jaksoa"
-
-#: ../tmdb.py:828
-#, python-brace-format
-msgid "{n} Season"
-msgid_plural "{n} Seasons"
-msgstr[0] "{n} kausi"
-msgstr[1] "{n} kautta"
-
-#: ../tmdb.py:1391
+#: ../tmdb.py:146
 #, python-brace-format
 msgid "{n} episode"
 msgid_plural "{n} episodes"
