@@ -946,8 +946,8 @@ class tmdbScreenMovie(Screen, HelpableScreen, CoverHelper):
 				try:
 					ydl = YoutubeDL({'format': 'best'})
 					result = ydl.extract_info(url, download=False)
-					if result and hasattr(result, "url"):
-						url = result['url']
+					if result and result.get("url"):
+						url = result["url"]
 				except Exception as e:
 					print(f"[TMDB] YoutubeDL Error: {e}")
 			if url:
