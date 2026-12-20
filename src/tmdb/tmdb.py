@@ -322,14 +322,14 @@ class tmdbScreen(Screen, HelpableScreen, CoverHelper):
 		CoverHelper.__init__(self)
 
 		self.textDelayTimer = eTimer()
+		self.timer = eTimer()
+		self.timer.callback.append(self.ok)
 		self.flat_list_data = []
 
 		self.onLayoutFinish.append(self.onFinish)
 
 	def onFinish(self):
 		if self.text:
-			self.timer = eTimer()
-			self.timer.callback.append(self.ok)
 			callInThread(self.tmdbSearch)
 		else:
 			print("[TMDB][tmdbScreen] no movie found.")
@@ -549,7 +549,7 @@ class tmdbScreen(Screen, HelpableScreen, CoverHelper):
 			self.decodeCover(coverName)
 		self.covername = coverName
 		if config.plugins.tmdb.firsthit.value and self.count == 1:
-			self.timer.start(100, False)
+			self.timer.start(100, True)
 
 	def ok(self):
 		self.timer.stop()
