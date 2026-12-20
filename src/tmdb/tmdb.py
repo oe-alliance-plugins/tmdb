@@ -170,11 +170,11 @@ class CoverHelper():
 		self.delayTimer = eTimer()
 
 	def imageURL(self, path):
-		return f"http://image.tmdb.org/t/p/{config.plugins.tmdb.themoviedb_coversize.value}/{path}"
+		return f"https://image.tmdb.org/t/p/{config.plugins.tmdb.themoviedb_coversize.value}/{path}"
 
 	def avatarURL(self, path):
 		size = [90, 180, 300, 300][config.plugins.tmdb.themoviedb_coversize.index]
-		return f"http://image.tmdb.org/t/p/w{size}_and_h{size}_face/{path}"
+		return f"https://image.tmdb.org/t/p/w{size}_and_h{size}_face/{path}"
 
 	def delayDownload(self, url, fileName, onData, onError):
 		self.delayTimer.stop()
