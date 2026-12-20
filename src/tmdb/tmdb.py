@@ -142,7 +142,7 @@ def highlightText(s):
 def threadDownloadPage(link, file, success, fail=None):
 	url = link.encode('ascii', 'xmlcharrefreplace').decode().replace(' ', '%20').replace('\n', '')
 	try:
-		response = get(url, timeout=(3.05, 6))
+		response = get(url, timeout=(3.05, 6), verify=config.plugins.tmdb.cert.value)
 		response.raise_for_status()
 		with open(file, "wb") as f:
 			f.write(response.content)
@@ -270,6 +270,7 @@ class tmdbScreen(Screen, HelpableScreen, CoverHelper):
 			tmdb.API_KEY = config.plugins.tmdb.apiKey.value
 
 		self.cert = config.plugins.tmdb.cert.value
+		tmdb.REQUESTS_SESSION.verify = self.cert
 		self.text = cleanText(str(text))
 		self.saveFilename = str(path)
 		self.results = results
