@@ -36,4 +36,4 @@ def ngettext(singular, plural, n):
 locale_init()
 language.addCallback(locale_init)
 
-__version__ = "1.1.1"
+__version__ = "1.1.2"
