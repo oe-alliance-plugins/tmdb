@@ -44,7 +44,7 @@ from requests import get, Session
 import tmdbsimple as tmdb
 from twisted.internet import reactor
 
-from .__init__ import _, ngettext, __version__
+from . import _, ngettext, __version__
 from .skins import get_skin, item_height, list_fonts, px
 from . import tmdbdata as td
 from .tmdbdata import clean_text, clean_end, extract_year

@@ -15,7 +15,7 @@ from Plugins.Plugin import PluginDescriptor
 
 from Components.config import ConfigSubsection, ConfigSelection, ConfigYesNo, ConfigText, config
 
-from .__init__ import _
+from . import _
 
 PLUGIN_NAME = "TMDB"
 SEARCH_TITLE = _("TMDB search")
