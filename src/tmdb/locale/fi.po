@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: tmdb\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 16:44+0100\n"
-"PO-Revision-Date: 2026-05-23 09:30+0300\n"
+"PO-Revision-Date: 2026-12-23 19:20+0200\n"
 "Last-Translator: orlandox\n"
 "Language-Team: orlandox\n"
 "Language: fi\n"
@@ -11,25 +11,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 msgid "'intern' uses the built-in key. You can enter your own v3 API key or v4 read access token from themoviedb.org"
-msgstr ""
+msgstr "'intern' käyttää sisäänrakennettua avainta. Voit syöttää oman v3-API-avaimesi tai v4-lukuoikeustunnuksesi sivustolta themoviedb.org"
 
 msgid "< >: image   CH+/-: 9 images"
-msgstr ""
+msgstr "< >: kuva   CH+/-: 9 kuvaa"
 
 msgid "Aired"
-msgstr ""
+msgstr "Esitetty"
 
 msgid "Author"
-msgstr ""
+msgstr "Tekijä"
 
 msgid "Author:"
 msgstr "Tekijä:"
 
 msgid "Back 9 images"
-msgstr ""
+msgstr "9 kuvaa taaksepäin"
 
 msgid "Backdrop Resolution:"
 msgstr "Taustan resoluutio:"
@@ -38,40 +38,40 @@ msgid "Backdrop saved!"
 msgstr "Tausta tallennettu!"
 
 msgid "Backdrops"
-msgstr ""
+msgstr "Taustakuvat"
 
 msgid "Backdrops / posters / logos"
-msgstr ""
+msgstr "Taustakuvat / julisteet / logot"
 
 msgid "Behind the scenes"
-msgstr ""
+msgstr "Kulissien takana"
 
 msgid "Best rated movies"
 msgstr "Parhaiksi arvioidut elokuvat"
 
 msgid "Best rated series"
-msgstr ""
+msgstr "Parhaiksi arvioidut sarjat"
 
 msgid "Birthplace"
-msgstr ""
+msgstr "Syntymäpaikka"
 
 msgid "Bloopers"
-msgstr ""
+msgstr "Epäonnistuneet otokset"
 
 msgid "Born"
-msgstr ""
+msgstr "Syntynyt"
 
 msgid "Budget"
-msgstr ""
+msgstr "Budjetti"
 
 msgid "CH+/-  < >: page   MENU: setup"
-msgstr ""
+msgstr "CH+/-  < >: sivu   MENU: asetukset"
 
 msgid "CH+/-: scroll text"
-msgstr ""
+msgstr "CH+/-: vieritä tekstiä"
 
 msgid "Canceled"
-msgstr ""
+msgstr "Peruttu"
 
 msgid "Cast"
 msgstr "Näyttelijät"
@@ -86,22 +86,22 @@ msgid "Choose a movie list"
 msgstr "Valitse elokuvaluettelo"
 
 msgid "Clip"
-msgstr ""
+msgstr "Leike"
 
 msgid "Collapse"
 msgstr "Kutista"
 
 msgid "Collection"
-msgstr ""
+msgstr "Kokoelma"
 
 msgid "Countries:"
 msgstr "Maat:"
 
 msgid "Country (age rating / streaming):"
-msgstr ""
+msgstr "Maa (ikäraja / suoratoisto):"
 
 msgid "Country used for the age rating, the local release date and the streaming providers"
-msgstr ""
+msgstr "Maa, jonka mukaan määräytyvät ikäraja, paikallinen julkaisupäivä ja suoratoistopalvelut"
 
 msgid "Cover Resolution:"
 msgstr "Kannen resoluutio:"
@@ -116,10 +116,10 @@ msgid "Cover saved!"
 msgstr "Kansi tallennettu!"
 
 msgid "Created by:"
-msgstr ""
+msgstr "Luonut:"
 
 msgid "Crew"
-msgstr ""
+msgstr "Työryhmä"
 
 msgid "Current movies in cinemas"
 msgstr "Tämänhetkiset elokuvat elokuvateattereissa"
@@ -131,16 +131,16 @@ msgid "Details"
 msgstr "Yksityiskohdat"
 
 msgid "Died"
-msgstr ""
+msgstr "Kuollut"
 
 msgid "Director"
-msgstr ""
+msgstr "Ohjaaja"
 
 msgid "Director:"
 msgstr "Ohjaaja:"
 
 msgid "Download and show the background image (disable on slow boxes)"
-msgstr ""
+msgstr "Lataa ja näytä taustakuva (poista käytöstä hitailla vastaanottimilla)"
 
 msgid "EIT file deleted!"
 msgstr "EIT-tiedosto poistettu!"
@@ -149,10 +149,10 @@ msgid "Edit search"
 msgstr "Muokkaa hakua"
 
 msgid "Ended"
-msgstr ""
+msgstr "Päättynyt"
 
 msgid "Episodes"
-msgstr ""
+msgstr "Jaksot"
 
 msgid "Exit"
 msgstr "Poistu"
@@ -164,85 +164,85 @@ msgid "Expand/collapse season"
 msgstr "Laajenna/kutista kausi"
 
 msgid "Featurette"
-msgstr ""
+msgstr "Erikoisesittely"
 
 msgid "Female"
 msgstr "Naispuolinen"
 
 msgid "Filmography"
-msgstr ""
+msgstr "Filmografia"
 
 msgid "Forward 9 images"
-msgstr ""
+msgstr "9 kuvaa eteenpäin"
 
 msgid "Gender"
-msgstr ""
+msgstr "Sukupuoli"
 
 msgid "Genre:"
 msgstr "Laji:"
 
 msgid "Guest stars"
-msgstr ""
+msgstr "Vierailevat näyttelijät"
 
 msgid "INFO: reviews   3: images   5: more"
-msgstr ""
+msgstr "INFO: arvostelut   3: kuvat   5: lisää"
 
 msgid "Images"
-msgstr ""
+msgstr "Kuvat"
 
 msgid "In production"
-msgstr ""
+msgstr "Tuotannossa"
 
 msgid "Include adult content"
-msgstr ""
+msgstr "Sisällytä aikuisille tarkoitettu sisältö"
 
 msgid "Include adult content in the search results"
-msgstr ""
+msgstr "Sisällytä aikuisille tarkoitettu sisältö hakutuloksiin"
 
 msgid "Info:"
-msgstr ""
+msgstr "Tiedot:"
 
 msgid "Interview"
-msgstr ""
+msgstr "Haastattelu"
 
 msgid "Keywords"
-msgstr ""
+msgstr "Avainsanat"
 
 msgid "Known acting credits"
-msgstr ""
+msgstr "Tunnetut näyttelijäntyöt"
 
 msgid "Known as: "
-msgstr ""
+msgstr "Tunnetaan myös nimellä: "
 
 msgid "Known for"
-msgstr ""
+msgstr "Tunnettu"
 
 msgid "Known for:"
-msgstr ""
+msgstr "Tunnetaan teoksista:"
 
 msgid "Language used for titles, descriptions and trailers"
-msgstr ""
+msgstr "Nimikkeissä, kuvauksissa ja trailereissa käytettävä kieli"
 
 msgid "Language:"
 msgstr "Kieli:"
 
 msgid "Last episode"
-msgstr ""
+msgstr "Viimeisin jakso"
 
 msgid "List shows as search results"
 msgstr "Lista näkyy hakutuloksina"
 
 msgid "Lists"
-msgstr ""
+msgstr "Luettelot"
 
 msgid "Loading trailer..."
-msgstr ""
+msgstr "Ladataan traileria..."
 
 msgid "Loading..."
 msgstr "Lataan..."
 
 msgid "Logos"
-msgstr ""
+msgstr "Logot"
 
 msgid "MENU"
 msgstr "MENU"
@@ -260,33 +260,31 @@ msgid "Movie description saved!"
 msgstr "Elokuvan kuvaus tallennettu!"
 
 msgid "Network:"
-msgstr ""
+msgstr "Kanava:"
 
 msgid "Next episode"
-msgstr ""
+msgstr "Seuraava jakso"
 
 msgid "Next image"
-msgstr ""
+msgstr "Seuraava kuva"
 
 msgid "Next list page / overview down"
-msgstr ""
+msgstr "Seuraava luettelosivu / yleiskuvaus alas"
 
 msgid "Next result page"
-msgstr ""
+msgstr "Seuraava tulossivu"
 
-#, fuzzy
 msgid "No acting credits found"
-msgstr "Tunnetut näyttelijäntyöt"
+msgstr "Ei näyttelijäsuorituksia"
 
-#, fuzzy
 msgid "No description available."
-msgstr "Elokuvan kuvaus tallennettu!"
+msgstr "Ei kuvausta saatavilla."
 
 msgid "No images."
-msgstr ""
+msgstr "Ei kuvia."
 
 msgid "No rating"
-msgstr ""
+msgstr "Ei arvosanaa"
 
 #, python-format
 msgid "No results for %s"
@@ -304,24 +302,27 @@ msgid ""
 "\n"
 "TMDB reviews are written by its users, mostly in English."
 msgstr ""
+"Ei vielä arvosteluja kohteelle %s.\n"
+"\n"
+"TMDB:n käyttäjät kirjoittavat arvostelut pääasiassa englanniksi."
 
 msgid "No trailer available."
-msgstr ""
+msgstr "Traileria ei ole saatavilla."
 
 msgid "Non-binary"
 msgstr "Ei-binäärinen"
 
 msgid "Official"
-msgstr ""
+msgstr "Virallinen"
 
 msgid "Open the details directly when the search finds only one result"
-msgstr ""
+msgstr "Avaa tiedot suoraan, kun haussa löytyy vain yksi tulos"
 
 msgid "Opening credits"
-msgstr ""
+msgstr "Alkutekstit"
 
 msgid "Original title:"
-msgstr ""
+msgstr "Alkuperäinen nimi:"
 
 msgid "Page down"
 msgstr "Sivu alas"
@@ -330,46 +331,46 @@ msgid "Page up"
 msgstr "Sivu ylös"
 
 msgid "Person"
-msgstr ""
+msgstr "Henkilö"
 
 msgid "Pilot"
-msgstr ""
+msgstr "Pilottijakso"
 
 msgid "Planned"
-msgstr ""
+msgstr "Suunnitteilla"
 
 msgid "Play"
-msgstr ""
+msgstr "Toista"
 
 msgid "Popular movies"
 msgstr "Suosittuja elokuvia"
 
 msgid "Popular series"
-msgstr ""
+msgstr "Suositut sarjat"
 
 msgid "Post production"
-msgstr ""
+msgstr "Jälkituotannossa"
 
 msgid "Posters"
-msgstr ""
+msgstr "Julisteet"
 
 msgid "Previous image"
-msgstr ""
+msgstr "Edellinen kuva"
 
 msgid "Previous list page / overview up"
-msgstr ""
+msgstr "Edellinen luettelosivu / yleiskuvaus ylös"
 
 msgid "Previous result page"
-msgstr ""
+msgstr "Edellinen tulossivu"
 
 msgid "Promo"
-msgstr ""
+msgstr "Mainosvideo"
 
 msgid "Published"
-msgstr ""
+msgstr "Julkaistu"
 
 msgid "Rating"
-msgstr ""
+msgstr "Arvosana"
 
 msgid "Rating:"
 msgstr "Arvosana:"
@@ -378,38 +379,38 @@ msgid "Recommendations"
 msgstr "Suositukset"
 
 msgid "Release:"
-msgstr ""
+msgstr "Julkaisu:"
 
 msgid "Rent/Buy"
-msgstr ""
+msgstr "Vuokraa/osta"
 
 msgid "Resolution of the backdrop saved next to the recording"
-msgstr ""
+msgstr "Tallenteen yhteyteen tallennettavan taustakuvan resoluutio"
 
 msgid "Resolution of the cover saved next to the recording"
-msgstr ""
+msgstr "Tallenteen yhteyteen tallennettavan kansikuvan resoluutio"
 
 #, python-format
 msgid "Results for %s"
 msgstr "Tulokset: %s"
 
 msgid "Returning series"
-msgstr ""
+msgstr "Jatkuva sarja"
 
 msgid "Revenue"
-msgstr ""
+msgstr "Tulot"
 
 msgid "Reviews"
 msgstr "Arvostelut"
 
 msgid "Rumored"
-msgstr ""
+msgstr "Huhuttu"
 
 msgid "Runtime:"
 msgstr "Kesto:"
 
 msgid "Save description + cover + backdrop"
-msgstr ""
+msgstr "Tallenna kuvaus + kansikuva + taustakuva"
 
 msgid "Save movie backdrop"
 msgstr "Tallenna elokuvan tausta"
@@ -428,16 +429,16 @@ msgid "Search for Movie:"
 msgstr "Etsi elokuva:"
 
 msgid "Season"
-msgstr ""
+msgstr "Kausi"
 
 msgid "Seasons"
 msgstr "Kaudet"
 
 msgid "Seasons:"
-msgstr ""
+msgstr "Kaudet:"
 
 msgid "Select a movie or series first"
-msgstr ""
+msgstr "Valitse ensin elokuva tai sarja"
 
 msgid "Selection down"
 msgstr "Valinta alas"
@@ -449,10 +450,10 @@ msgid "Series"
 msgstr "Sarja"
 
 msgid "Series airing today"
-msgstr ""
+msgstr "Tänään esitettävät sarjat"
 
 msgid "Series on the air"
-msgstr ""
+msgstr "Parhaillaan esitettävät sarjat"
 
 msgid "Settings for The Movie Database."
 msgstr "The Movie Database -asetukset."
@@ -464,10 +465,10 @@ msgid "Show Trailer"
 msgstr "Näytä traileri"
 
 msgid "Show backdrop images"
-msgstr ""
+msgstr "Näytä taustakuvat"
 
 msgid "Show cast photos"
-msgstr ""
+msgstr "Näytä näyttelijöiden kuvat"
 
 msgid "Show details"
 msgstr "Näytä yksityiskohdat"
@@ -476,22 +477,22 @@ msgid "Show details if single result"
 msgstr "Näytä tiedot, jos tulos on yksi"
 
 msgid "Show the photos of the main actors in the details screen"
-msgstr ""
+msgstr "Näytä päänäyttelijöiden kuvat tietonäkymässä"
 
 msgid "Similar"
-msgstr ""
+msgstr "Samankaltaiset"
 
 msgid "Similar movies"
 msgstr "Samanlaisia elokuvia"
 
 msgid "Spoken languages"
-msgstr ""
+msgstr "Puhutut kielet"
 
 msgid "Stop the running movie first."
-msgstr ""
+msgstr "Pysäytä ensin toistettava elokuva."
 
 msgid "Streaming:"
-msgstr ""
+msgstr "Suoratoisto:"
 
 msgid "Studio:"
 msgstr "Studio:"
@@ -514,39 +515,42 @@ msgid ""
 "Install it with:\n"
 "opkg update && opkg install python3-requests python3-pillow"
 msgstr ""
+"TMDB: puuttuva riippuvuus (%s).\n"
+"Asenna se komennolla:\n"
+"opkg update && opkg install python3-requests python3-pillow"
 
 msgid "Teaser"
-msgstr ""
+msgstr "Ennakkovideo"
 
 msgid "The Movie Database gives detailed information about the selected program or movie."
 msgstr "Elokuvatietokanta antaa yksityiskohtaisia tietoja valitusta ohjelmasta tai elokuvasta."
 
 msgid "The Movie Database: search, trending, cinema, series"
-msgstr ""
+msgstr "The Movie Database: haku, trendit, elokuvateatterit, sarjat"
 
 msgid "Trailer"
-msgstr ""
+msgstr "Traileri"
 
 msgid "Trailer could not be played."
-msgstr ""
+msgstr "Traileria ei voitu toistaa."
 
 msgid "Trailers"
-msgstr ""
+msgstr "Trailerit"
 
 msgid "Trending today"
-msgstr ""
+msgstr "Tänään pinnalla"
 
 msgid "Upcoming movies"
 msgstr "Tulevia elokuvia"
 
 msgid "Vignette"
-msgstr ""
+msgstr "Lyhyt esittelyvideo"
 
 msgid "YouTube refused the stream."
-msgstr ""
+msgstr "YouTube esti suoratoiston."
 
 msgid "page "
-msgstr ""
+msgstr "sivu "
 
 #, python-brace-format
 msgid "{n} episode"
