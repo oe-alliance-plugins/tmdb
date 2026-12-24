@@ -243,6 +243,19 @@ def english_info(media, item_id, season=None):
 	return api.info(language="en")
 
 
+def pic_background():
+	"""Transparent borders beside a picture: ePicLoad of openATV inverts the alpha value, the one of these images does not."""
+	try:
+		from Components.SystemInfo import BoxInfo
+		distro = str(BoxInfo.getItem("distro")).lower()
+	except (ImportError, AttributeError):
+		distro = ""
+	return "#00000000" if distro in ("openvix", "openbh", "openpli", "openhdf") else "#FF000000"
+
+
+PIC_BACKGROUND = pic_background()
+
+
 def run_async(func, callback, *args, **kwargs):
 	"""Run func in a worker thread, deliver (result, error) on the main thread."""
 	def worker():
@@ -743,7 +756,7 @@ class TmdbBase(Screen, HelpableScreen):
 			loader.PictureData.get().append(lambda _info=None, name=widget: self.pic_ready(name))
 			self.picloads[widget] = loader
 		size = self[widget].instance.size()
-		loader.setPara((size.width(), size.height(), 1, 1, False, 1, "#FF000000"))
+		loader.setPara((size.width(), size.height(), 1, 1, False, 1, PIC_BACKGROUND))
 		loader.startDecode(path)
 
 	def pic_ready(self, widget):
@@ -863,10 +876,11 @@ class TmdbScreen(TmdbBase):
 	def __init__(self, session, text="", path="", results=None, keep_temp=False, browse=False, media=MOVIE, keepTemp=False, title="", related=None, event_text=None):  # noqa: N803 - keepTemp: old keyword
 		TmdbBase.__init__(self, session)
 		keep_temp = keep_temp or keepTemp
+		path = path if isinstance(path, str) else ""  # the EPG lists of openViX hand over a number here
 		self.fixed_title = title  # header for a handed-over list (recommendations, collection, ...)
 		self.raw_text = str(text or "")
 		self.text = clean_text(self.raw_text)
-		self.save_filename = str(path or "")
+		self.save_filename = path
 		if self.text and not results and not related:
 			# event_text: (description, duration) of the event, None = the caller does not know it
 			self.year = title_year(self.raw_text, event_text or (("", 0) if path else None))
