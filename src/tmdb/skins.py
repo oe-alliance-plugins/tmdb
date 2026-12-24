@@ -264,6 +264,7 @@ _SEARCH = screen(
 	label("overview", 1160, 635, 700, 335, 27),
 )
 
+
 def cast_strip():
 	"""Photos with name and role: the larger the text, the fewer people side by side."""
 	count, font, height = (6, 25, 136) if TEXT_SCALE < 1.1 else (5, 26, 139) if TEXT_SCALE < 1.25 else (4, 31, 126)
