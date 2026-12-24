@@ -55,10 +55,12 @@ config.plugins.tmdb = ConfigSubsection()
 config.plugins.tmdb.themoviedb_coversize = ConfigSelection(default="w500", choices=["w185", "w342", "w500", "w780", "original"])
 config.plugins.tmdb.lang = ConfigSelection(default=DEFAULT_LANG, choices=LANGUAGES)
 config.plugins.tmdb.region = ConfigSelection(default=DEFAULT_REGION, choices=REGIONS)
+config.plugins.tmdb.fontsize = ConfigSelection(default="100", choices=[("100", _("Normal")), ("115", _("Larger")), ("130", _("Very large"))])
 config.plugins.tmdb.firsthit = ConfigYesNo(default=True)
-config.plugins.tmdb.keyyellow = ConfigYesNo(default=True)
 config.plugins.tmdb.backdrop = ConfigYesNo(default=True)
 config.plugins.tmdb.castpics = ConfigYesNo(default=True)
+config.plugins.tmdb.titlelogo = ConfigYesNo(default=True)
+config.plugins.tmdb.trailerquality = ConfigSelection(default="360", choices=[("360", _("360p (starts at once)")), ("720", _("720p (is downloaded first)")), ("1080", _("1080p (is downloaded first)"))])
 config.plugins.tmdb.adult = ConfigYesNo(default=False)
 config.plugins.tmdb.backdropQuality = ConfigSelection(default="1280x720", choices=["300x169", "780x439", "1280x720", "1920x1080", "original"])
 config.plugins.tmdb.coverQuality = ConfigSelection(default="500x750", choices=["185x280", "342x513", "500x750", "780x1170", "original"])
@@ -83,6 +85,11 @@ def open_search(session, *args, **kwargs):
 		session.open(module.TmdbScreen, *args, **kwargs)
 
 
+def event_text(event):
+	"""-> (description, duration) of an event: the search takes the production year from it."""
+	return (f"{event.getShortDescription() or ''}\n{event.getExtendedDescription() or ''}", event.getDuration() or 0) if event else ("", 0)
+
+
 def movielist(session, service, **kwargs):
 	info = eServiceCenter.getInstance().info(service)
 	path = service.getPath()
@@ -92,30 +99,34 @@ def movielist(session, service, **kwargs):
 	else:
 		name = info and info.getName(service) or path.split("/")[-1]
 	print(f"{LOG} movielist '{name}' path {path}")
-	open_search(session, name, path)
+	open_search(session, name, path, event_text=event_text(info and info.getEvent(service)))
 
 
-def current_event_name(session):
+def current_event(session):
 	service = session.nav.getCurrentService()
 	info = service and service.info()
-	event = info and info.getEvent(0)  # 0 = now, 1 = next
-	return event and event.getEventName() or ""
+	return info and info.getEvent(0)  # 0 = now, 1 = next
 
 
 def eventinfo(session, **kwargs):
-	name = kwargs.get("eventName") or current_event_name(session)
+	name, event = kwargs.get("eventName"), kwargs.get("event")
+	if not name:
+		event = current_event(session)
+		name = event and event.getEventName() or ""
 	print(f"{LOG} eventinfo '{name}'")
-	open_search(session, name)
+	# a name without its event: the search looks for the event itself
+	open_search(session, name, event_text=event_text(event) if event else None)
 
 
 def channel_context_menu(session, service=None, *args, **kwargs):
-	name = ""
+	name, text = "", ("", 0)
 	try:
 		event = eServiceCenter.getInstance().info(service).getEvent(service)
 		name = event and event.getEventName() or ""
+		text = event_text(event)
 	except Exception as err:  # no service / no event info (SWIG raises TypeError too)
 		print(f"{LOG} channel_context_menu {err}")
-	open_search(session, name)
+	open_search(session, name, event_text=text)
 
 
 def main(session, **kwargs):

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tmdb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:44+0100\n"
+"POT-Creation-Date: 2026-12-24 09:24+0100\n"
 "PO-Revision-Date: 2026-12-23 19:20+0200\n"
 "Last-Translator: orlandox\n"
 "Language-Team: orlandox\n"
@@ -16,8 +16,20 @@ msgstr ""
 msgid "'intern' uses the built-in key. You can enter your own v3 API key or v4 read access token from themoviedb.org"
 msgstr "'intern' käyttää sisäänrakennettua avainta. Voit syöttää oman v3-API-avaimesi tai v4-lukuoikeustunnuksesi sivustolta themoviedb.org"
 
+msgid "1080p (is downloaded first)"
+msgstr ""
+
+msgid "360p (starts at once)"
+msgstr ""
+
+msgid "720p (is downloaded first)"
+msgstr ""
+
 msgid "< >: image   CH+/-: 9 images"
 msgstr "< >: kuva   CH+/-: 9 kuvaa"
+
+msgid "Above 360p the trailer is downloaded before it starts. This needs yt-dlp, ffmpeg and free space; without them the 360p stream is played"
+msgstr ""
 
 msgid "Aired"
 msgstr "Esitetty"
@@ -142,8 +154,14 @@ msgstr "Ohjaaja:"
 msgid "Download and show the background image (disable on slow boxes)"
 msgstr "Lataa ja näytä taustakuva (poista käytöstä hitailla vastaanottimilla)"
 
+msgid "Downloading trailer, please wait..."
+msgstr ""
+
 msgid "EIT file deleted!"
 msgstr "EIT-tiedosto poistettu!"
+
+msgid "EIT file saved!"
+msgstr ""
 
 msgid "Edit search"
 msgstr "Muokkaa hakua"
@@ -171,6 +189,9 @@ msgstr "Naispuolinen"
 
 msgid "Filmography"
 msgstr "Filmografia"
+
+msgid "Font size"
+msgstr ""
 
 msgid "Forward 9 images"
 msgstr "9 kuvaa eteenpäin"
@@ -225,6 +246,9 @@ msgstr "Nimikkeissä, kuvauksissa ja trailereissa käytettävä kieli"
 
 msgid "Language:"
 msgstr "Kieli:"
+
+msgid "Larger"
+msgstr ""
 
 msgid "Last episode"
 msgstr "Viimeisin jakso"
@@ -311,6 +335,9 @@ msgstr "Traileria ei ole saatavilla."
 
 msgid "Non-binary"
 msgstr "Ei-binäärinen"
+
+msgid "Normal"
+msgstr ""
 
 msgid "Official"
 msgstr "Virallinen"
@@ -409,8 +436,20 @@ msgstr "Huhuttu"
 msgid "Runtime:"
 msgstr "Kesto:"
 
+msgid "Save"
+msgstr ""
+
+msgid "Save backdrop as cover"
+msgstr ""
+
+msgid "Save description"
+msgstr ""
+
 msgid "Save description + cover + backdrop"
 msgstr "Tallenna kuvaus + kansikuva + taustakuva"
+
+msgid "Save description as EIT file"
+msgstr ""
 
 msgid "Save movie backdrop"
 msgstr "Tallenna elokuvan tausta"
@@ -421,12 +460,21 @@ msgstr "Tallenna elokuvan kansi"
 msgid "Save movie description"
 msgstr "Tallenna elokuvan kuvaus"
 
+msgid "Save movie description as EIT file"
+msgstr ""
+
+msgid "Save picture as cover"
+msgstr ""
+
 #, python-format
 msgid "Search for %s ..."
 msgstr "Etsi %s ..."
 
 msgid "Search for Movie:"
 msgstr "Etsi elokuva:"
+
+msgid "Search subtitles"
+msgstr ""
 
 msgid "Season"
 msgstr "Kausi"
@@ -476,14 +524,23 @@ msgstr "Näytä yksityiskohdat"
 msgid "Show details if single result"
 msgstr "Näytä tiedot, jos tulos on yksi"
 
+msgid "Show the logo of the movie or series instead of its title in the details screen"
+msgstr ""
+
 msgid "Show the photos of the main actors in the details screen"
 msgstr "Näytä päänäyttelijöiden kuvat tietonäkymässä"
+
+msgid "Show title logo"
+msgstr ""
 
 msgid "Similar"
 msgstr "Samankaltaiset"
 
 msgid "Similar movies"
 msgstr "Samanlaisia elokuvia"
+
+msgid "Size of the texts and lists in the screens of the plugin"
+msgstr ""
 
 msgid "Spoken languages"
 msgstr "Puhutut kielet"
@@ -496,6 +553,9 @@ msgstr "Suoratoisto:"
 
 msgid "Studio:"
 msgstr "Studio:"
+
+msgid "SubsSupport could not be opened."
+msgstr ""
 
 msgid "TMDB API Key:"
 msgstr "TMDB API-avain:"
@@ -522,6 +582,12 @@ msgstr ""
 msgid "Teaser"
 msgstr "Ennakkovideo"
 
+msgid "The EIT file already exists. Overwrite it?"
+msgstr ""
+
+msgid "The EIT file could not be saved."
+msgstr ""
+
 msgid "The Movie Database gives detailed information about the selected program or movie."
 msgstr "Elokuvatietokanta antaa yksityiskohtaisia tietoja valitusta ohjelmasta tai elokuvasta."
 
@@ -543,11 +609,17 @@ msgstr "Tänään pinnalla"
 msgid "Upcoming movies"
 msgstr "Tulevia elokuvia"
 
+msgid "Very large"
+msgstr ""
+
 msgid "Vignette"
 msgstr "Lyhyt esittelyvideo"
 
 msgid "YouTube refused the stream."
 msgstr "YouTube esti suoratoiston."
+
+msgid "YouTube trailer quality"
+msgstr ""
 
 msgid "page "
 msgstr "sivu "

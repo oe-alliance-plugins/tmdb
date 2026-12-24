@@ -5,6 +5,9 @@
 		<item level="0" text="Show details if single result" description="Open the details directly when the search finds only one result">config.plugins.tmdb.firsthit</item>
 		<item level="0" text="Show backdrop images" description="Download and show the background image (disable on slow boxes)">config.plugins.tmdb.backdrop</item>
 		<item level="0" text="Show cast photos" description="Show the photos of the main actors in the details screen">config.plugins.tmdb.castpics</item>
+		<item level="0" text="Font size" description="Size of the texts and lists in the screens of the plugin">config.plugins.tmdb.fontsize</item>
+		<item level="0" text="Show title logo" description="Show the logo of the movie or series instead of its title in the details screen">config.plugins.tmdb.titlelogo</item>
+		<item level="0" text="YouTube trailer quality" description="Above 360p the trailer is downloaded before it starts. This needs yt-dlp, ffmpeg and free space; without them the 360p stream is played">config.plugins.tmdb.trailerquality</item>
 		<item level="0" text="Cover and Backdrop Resolution:" description="Cover and Backdrop Resolution">config.plugins.tmdb.themoviedb_coversize</item>
 		<item level="1" text="Cover Resolution:" description="Resolution of the cover saved next to the recording">config.plugins.tmdb.coverQuality</item>
 		<item level="1" text="Backdrop Resolution:" description="Resolution of the backdrop saved next to the recording">config.plugins.tmdb.backdropQuality</item>

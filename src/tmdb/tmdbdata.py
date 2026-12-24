@@ -63,6 +63,25 @@ EPG_JUNK = (" Director's Cut", " director's cut", "[Uncut]", "Uncut", "Elokuva: 
 
 VIDEO_EXT = ('.wmv', '.flv', '.ts', '.m2ts', '.mkv', '.avi', '.mpeg', '.mpg', '.iso', '.mp4', '.m4v', '.webm', '.mov')
 
+# production year in an EPG text: "USA 1999", "D/F 2003", "Deutschland, 2019", "USA | 1999" (also with the box
+# character U+2551 of EPG imports) or "Produktionsjahr: 1999". A bare number is no year of the film
+# ("in Paris 1944"), so a country has to stand in front of it.
+_EPG_COUNTRIES = ("USA|US|UK|GB|DDR|BRD|D|DE|A|AT|CH|F|FR|I|IT|E|ES|CDN|CA|AUS|AU|NZ|J|JP|S|SE|N|NO|DK|FIN|FI|NL|B|BE|PL|CZ|H|HU|IRL|IE|"
+	"Deutschland|(?:West|Ost)deutschland|Österreich|Schweiz|Frankreich|Italien|Spanien|Portugal|Großbritannien|England|Irland|Schottland|"
+	"Kanada|Australien|Neuseeland|Japan|China|Hongkong|Südkorea|Korea|Indien|Schweden|Norwegen|Dänemark|Finnland|Island|Niederlande|"
+	"Belgien|Luxemburg|Polen|Tschechien|Tschechoslowakei|Slowakei|Ungarn|Rumänien|Bulgarien|Kroatien|Serbien|Jugoslawien|Griechenland|"
+	"Türkei|Russland|Sowjetunion|UdSSR|Ukraine|Israel|Südafrika|Brasilien|Argentinien|Mexiko|Thailand|"
+	"Germany|Austria|Switzerland|France|Italy|Italia|Spain|España|Canada|Australia|Ireland|Sweden|Norway|Denmark|Finland|Netherlands|"
+	"Belgium|Poland|Polska|Hungary|Russia|Greece|Turkey|India|Mexico|Brazil|Francia|Germania|Suomi|Ruotsi|Yhdysvallat|Nederland")
+_EPG_YEAR = r"((?:19|20)\d\d)(?!\d)"
+EPG_YEAR_PATTERNS = (
+	r"\b(?:Produktionsjahr|Production year|Jahr|Year|Anno|Rok|Vuosi)\s*:\s*" + _EPG_YEAR,
+	r"\u2551\s*" + _EPG_YEAR,
+	r"(?<![\w-])(?:" + _EPG_COUNTRIES + r")\.?[\s,|(\u2551]{1,4}" + _EPG_YEAR,
+)
+
+FILM_SECONDS = 70 * 60  # shorter events are hardly ever films
+
 ALL_AGES = ("T", "G", "U", "TP", "ALL", "A", "AL")
 VIDEO_RANK = {K_TRAILER: 0, "Teaser": 1, "Clip": 2, "Featurette": 3, "Behind the Scenes": 4}
 
@@ -104,7 +123,7 @@ def clean_text(text):
 	match = search(r'S\d+E\d+', text, flags=I)
 	if match:
 		text = text[:match.start()]
-	text = sub(r'\(\d{1,4}\)$', '', text.rstrip()).rstrip()  # "series name (234)"
+	text = sub(r'\(\d{1,4}(?:/\d{1,3})?\)$', '', text.rstrip()).rstrip()  # "series name (234)", "film (1/3)"
 	return text.strip(" -")
 
 
@@ -113,6 +132,77 @@ def extract_year(text):
 	text = sub(r'^\d{8} \d{4} - ', '', str(text or ""))  # recording "YYYYMMDD HHMM - ": 2015 is 20:15, not a year
 	years = findall(r'(?:^|[\s.(\[_-])((?:19|20)\d\d)(?=[\s.)\]_-]|$)', text)
 	return int(years[-1]) if years else None  # the last one: "Blade.Runner.2049.2017" is 2017
+
+
+def is_episode(text, duration=0):
+	"""Event of a series: its year is the one of the episode, not the start of the series. duration: seconds, 0 = unknown."""
+	return 0 < duration < FILM_SECONDS or bool(search(r"\bS\d{1,2}\s?/?\s?E\d{1,3}\b|\b\d{1,2}\.\s?Staffel|\bStaffel \d|\bFolge \d|\bSeason \d|\bEpisode \d", text or "", flags=I))
+
+
+def epg_year(text):
+	"""Production year from the description of an event, None without one."""
+	if is_episode(text):
+		return None
+	for pattern in EPG_YEAR_PATTERNS:
+		match = search(pattern, text or "")
+		if match:
+			return int(match.group(1))
+	return None
+
+
+# --------------------------------------------------------------------------
+# EIT file (description of a recording / movie file, read by enigma2's movie list)
+# --------------------------------------------------------------------------
+
+EIT_HEADER = 12
+EIT_TEXT = 248  # bytes per descriptor text, its length is one byte
+
+
+def _utf8_cut(text, limit):
+	"""UTF-8 bytes of text, cut to limit without breaking a character."""
+	return (text or "").encode("utf-8")[:limit].decode("utf-8", "ignore").encode("utf-8")
+
+
+def _bcd(value):
+	return value // 10 << 4 | value % 10
+
+
+def eit_timing(start_day, start_time, duration):
+	"""Bytes 2-9 of an event: days since 1970-01-01 and (h, m, s), both UTC, duration in seconds."""
+	minutes, seconds = divmod(max(0, min(int(duration or 0), 359999)), 60)
+	hours, minutes = divmod(minutes, 60)
+	day = max(0, min(start_day + 40587, 0xffff))  # modified julian date
+	return day.to_bytes(2, "big") + bytes(_bcd(v) for v in (*start_time, hours, minutes, seconds))
+
+
+def build_eit(title, short, extended, timing, event_id=0):
+	"""One DVB event (EN 300 468) with a short and up to 16 extended event descriptors, texts in UTF-8."""
+	name = _utf8_cut(title, EIT_TEXT)
+	text = _utf8_cut(short, EIT_TEXT - len(name))
+	body = b"und" + bytes((len(name) + 1, 0x15)) + name + bytes((len(text) + 1, 0x15)) + text
+	loop = bytes((0x4d, len(body))) + body
+	rest = (extended or "").encode("utf-8")
+	parts = []
+	room = 4095 - len(loop)  # the length of the descriptor loop has 12 bits
+	while rest and len(parts) < 16 and room > 13:
+		part = _utf8_cut(rest.decode("utf-8"), min(EIT_TEXT, room - 9))
+		parts.append(part)
+		rest = rest[len(part):]
+		room -= len(part) + 9
+	for number, part in enumerate(parts):
+		body = bytes((number << 4 | len(parts) - 1,)) + b"und" + bytes((0, len(part) + 1, 0x15)) + part
+		loop += bytes((0x4e, len(body))) + body
+	return event_id.to_bytes(2, "big") + timing + len(loop).to_bytes(2, "big") + loop
+
+
+def eit_texts(info, labels):
+	"""-> (short, extended) text of the EIT file from parse_details()."""
+	made = " ".join(x for x in (info["country"], info["year"][:4]) if x)
+	short = join([info["genre"], made])
+	facts = [info["tagline"], info["overview"], join([info["runtime"], f"{labels['rating']}: {info['rating']} ({info['votes']})" if info["rating"] != "-" else ""], " | ")]
+	facts += [f"{labels[key]}: {info[key]}" for key in ("director", "author") if info[key]]
+	facts.append("\n".join(f"{c['name']} ({c['role']})" if c["role"] else c["name"] for c in info["cast"]))
+	return short, "\n\n".join(x for x in facts if x)
 
 
 # --------------------------------------------------------------------------
@@ -580,6 +670,26 @@ def parse_images(data, limit=80):
 		out[kind] = [{"path": i.get("file_path"), "width": i.get("width") or 0, "height": i.get("height") or 0,
 			"lang": str(i.get(K_LANG) or "").upper(), "vote": i.get(K_AVERAGE) or 0} for i in items[:limit] if i.get("file_path")]
 	return out
+
+
+def subtitle_titles(title, year, movie, file_name=""):
+	"""Search titles for SubsSupport: "Alien (1979)", "Series S01E02" (from the file name), then the file name."""
+	episode = search(r"S(\d{1,2})[ ._-]?E(\d{1,3})", file_name, flags=I)
+	if movie:
+		first = f"{title} ({year})" if year else title
+	else:
+		first = f"{title} S{int(episode.group(1)):02d}E{int(episode.group(2)):02d}" if episode else title
+	return unique([first, title, clean_end(file_name)])
+
+
+def title_logo(details, language):
+	"""Path of the best title logo: in the language of the plugin, else the English one. PNG only."""
+	logos = [i for i in (details.get("images") or {}).get("logos") or [] if str(i.get("file_path") or "").endswith(".png")]
+	for wanted in (language, "en"):
+		found = [i for i in logos if i.get(K_LANG) == wanted]
+		if found:
+			return max(found, key=lambda i: (i.get(K_AVERAGE) or 0, i.get("width") or 0))["file_path"]
+	return ""
 
 
 def parse_review(review):
