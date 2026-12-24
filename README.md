@@ -19,8 +19,10 @@ Shows information about movies and series from The Movie Database (TMDB).
 - **Lists:** trending, current and upcoming movies, popular and best rated movies and series
 - **Details:** cast and crew, age rating, streaming providers, reviews, collections, recommendations
 - **Series:** seasons and episodes
-- **Pictures and trailers:** gallery with posters and backdrops, trailers from YouTube and IMDb
-- **Recordings:** saves the cover, backdrop and description next to the recording
+- **Pictures and trailers:** gallery with posters and backdrops, trailers from YouTube and IMDb, YouTube optionally in 720p or 1080p
+- **Recordings:** saves the cover, backdrop and description next to the recording, also as EIT file and for single episodes
+- **Subtitles:** opens the search of SubsSupport with title and year, if it is installed
+- **Font size:** three sizes for the texts
 
 Package: `enigma2-plugin-extensions-tmdb`
 

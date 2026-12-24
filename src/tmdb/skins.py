@@ -16,7 +16,7 @@
 #######################################################################
 from os import makedirs
 from os.path import exists, isdir
-from re import sub
+from re import search, sub
 
 try:
 	from enigma import getDesktop
@@ -31,6 +31,7 @@ except ImportError:
 BASE_WIDTH = 1920.0
 FACTOR = 1.0
 FONT_FACTOR = 1.0
+TEXT_SCALE = 1.0  # setting "Font size"
 
 PIC = "/usr/lib/enigma2/python/Plugins/Extensions/tmdb/pic/"
 UI_CACHE = "/tmp/tmdb_ui/"
@@ -57,6 +58,11 @@ def update_scale():
 	FACTOR = (getDesktop(0).size().width() if getDesktop else BASE_WIDTH) / BASE_WIDTH
 	FONT_FACTOR = FACTOR if FACTOR >= 1 else FACTOR * 1.06
 	return FACTOR
+
+
+def set_text_scale(percent):
+	global TEXT_SCALE  # noqa: PLW0603 - like FACTOR
+	TEXT_SCALE = percent / 100.0
 
 
 def px(value):
@@ -158,12 +164,29 @@ def _panel_tag(match):
 	return f'<eLabel position="{x},{y}" size="{w},{h}" backgroundColor="{color}" zPosition="{z}"/>'
 
 
+def _fit_font(match):
+	"""Larger text: labels for one or two lines grow up to their height only, cast_strip() has its own sizes."""
+	tag = match.group(0)
+	height = int(search(r'\bsize="\d+,(\d+)"', tag).group(1))
+	normal = int(match.group(2))
+	size = int(round(normal * TEXT_SCALE))
+	if NOWRAP in tag:
+		size = max(normal, min(size, int(height * 0.8)))
+	elif 'name="castname' in tag:
+		size = normal
+	elif height <= px(100):
+		size = max(normal, min(size, int(height / 2.8)))
+	return f"{match.group(1)}{size}{match.group(3)}"
+
+
 def scale_skin(xml, factor=None, font_factor=None):
 	factor = FACTOR if factor is None else factor
 	font_factor = FONT_FACTOR if font_factor is None else font_factor
 	if factor != 1 or font_factor != 1:
 		xml = sub(r'\b(position|size)="([^"]+)"', lambda m: _scale_coords(m, factor) if factor != 1 else m.group(0), xml)
 		xml = sub(r'\bfont="([^;"]+);(\d+)"', lambda m: f'font="{m.group(1)};{max(12, int(round(int(m.group(2)) * font_factor)))}"', xml)
+	if TEXT_SCALE != 1:
+		xml = sub(r'(<widget name="[^>]*\bfont="[^;"]+;)(\d+)("[^>]*>)', _fit_font, xml)
 	return sub(r'<panel ([^>]*)/>', _panel_tag, xml)
 
 
@@ -214,7 +237,7 @@ def buttons(keys=("red", "green", "yellow", "blue")):
 		out.append(f'<eLabel position="{x},1022" size="8,38" backgroundColor="{BUTTON_COLORS[key]}"/>')
 		# blue is short ("Lists", "More"): room for the key hint, which is longer in other languages
 		out.append(label(f"key_{key}", x + 20, 1018, 210 if key == "blue" else 310, 46, 30, C_TEXT, f'valign="center" {NOWRAP}'))
-	out.append(label("hint", 1320, 1018, 540, 46, 24, C_DIM, f'halign="right" valign="center" {NOWRAP}'))
+	out.append(label("hint", 1320, 1018, 540, 46, 25, C_DIM, f'halign="right" valign="center" {NOWRAP}'))
 	return "\n\t".join(out)
 
 
@@ -234,28 +257,36 @@ _SEARCH = screen(
 	panel(40, 115, 1080, 870), listbox(60, 125, 1040, 850),
 	panel(1140, 115, 740, 870),
 	pixmap("cover", 1160, 135, 320, 480),
-	label("title_txt", 1500, 135, 360, 36, 25, C_DIM), label("title", 1500, 171, 360, 80, 28),
-	label("date_txt", 1500, 265, 360, 36, 25, C_DIM), label("date", 1500, 301, 360, 40, 28, extra=NOWRAP),
-	label("lang_txt", 1500, 355, 360, 36, 25, C_DIM), label("lang", 1500, 391, 360, 40, 28, extra=NOWRAP),
-	label("rating_txt", 1500, 445, 360, 36, 25, C_DIM), label("rating", 1500, 481, 360, 40, 28, C_ACCENT, NOWRAP),
+	label("title_txt", 1500, 135, 360, 36, 25, C_DIM, NOWRAP), label("title", 1500, 171, 360, 80, 28),
+	label("date_txt", 1500, 265, 360, 36, 25, C_DIM, NOWRAP), label("date", 1500, 301, 360, 40, 28, extra=NOWRAP),
+	label("lang_txt", 1500, 355, 360, 36, 25, C_DIM, NOWRAP), label("lang", 1500, 391, 360, 40, 28, extra=NOWRAP),
+	label("rating_txt", 1500, 445, 360, 36, 25, C_DIM, NOWRAP), label("rating", 1500, 481, 360, 40, 28, C_ACCENT, NOWRAP),
 	label("overview", 1160, 635, 700, 335, 27),
 )
 
-_CAST_STRIP = "\n\t".join(
-	pixmap(f"castpic{i}", 460 + i * 200, 848, 90, 135) + "\n\t" + label(f"castname{i}", 556 + i * 200, 848, 100, 135, 20, extra='valign="center"')
-	for i in range(7))
+def cast_strip():
+	"""Photos with name and role: the larger the text, the fewer people side by side."""
+	count, font, height = (6, 25, 136) if TEXT_SCALE < 1.1 else (5, 26, 139) if TEXT_SCALE < 1.25 else (4, 31, 126)
+	step = 1400 // count
+	return "\n\t".join(
+		pixmap(f"castpic{i}", 460 + i * step, 848, 90, 135) + "\n\t" + label(f"castname{i}", 556 + i * step, 846, step - 102, height, font)  # from the top: a long role is cut off, never the name
+		for i in range(count))
+
+
+CAST_STRIP = "<!-- cast strip -->"  # filled in by get_skin(), it depends on the font size
 
 _MOVIE = screen(
+	pixmap("titlelogo", 281, 16, 1259, 70, 1),  # instead of the title text, see TmdbScreenMovie.show_title()
 	pixmap("cover", 60, 120, 360, 540),
 	f'<ePixmap position="55,680" size="130,130" pixmap="{PIC}star.png" scale="1" alphatest="blend"/>',
-	label("rating", 55, 727, 130, 40, 32, C_BLACK, 'halign="center" zPosition="2"'),
-	label("votes_brackets", 40, 812, 160, 32, 24, extra='halign="center"'),
+	label("rating", 55, 727, 130, 40, 32, C_BLACK, f'halign="center" zPosition="2" {NOWRAP}'),
+	label("votes_brackets", 40, 812, 160, 32, 26, extra=f'halign="center" {NOWRAP}'),
 	label("fsk", 250, 680, 130, 130, 30, extra='halign="center" valign="center"'),
 	pixmap("fsklogo", 250, 680, 130, 130),
 	panel(40, 852, 400, 140, "card"),
 	pixmap("trailerpic", 50, 862, 213, 120, 1),
 	panel(132, 898, 48, 48, "play", name="trailerplay", z=2),
-	label("trailer", 275, 862, 160, 120, 22, extra='valign="center"'),
+	label("trailer", 275, 862, 160, 120, 24, extra='valign="center"'),
 	panel(450, 115, 1430, 870),
 	info_row("year", 125), info_row("runtime", 165), info_row("country", 205), info_row("genre", 245),
 	info_row("director", 285), info_row("author", 325), info_row("studio", 365), info_row("extra", 405),
@@ -263,7 +294,7 @@ _MOVIE = screen(
 	'<eLabel position="470,492" size="1390,1" backgroundColor="#00505860"/>',
 	label("fulldescription", 470, 502, 1390, 330, 27),
 	'<eLabel position="470,838" size="1390,1" backgroundColor="#00505860"/>',
-	_CAST_STRIP,
+	CAST_STRIP,
 )
 
 _CAST = screen(
@@ -272,16 +303,16 @@ _CAST = screen(
 	pixmap("cover", 1060, 135, 300, 450),
 	label("name", 1380, 135, 480, 90, 34, C_ACCENT),
 	label("role", 1380, 230, 480, 80, 26, C_TEXT),
-	label("facts", 1380, 320, 480, 265, 24, C_DIM),
+	label("facts", 1380, 320, 480, 265, 26, C_DIM),
 	'<eLabel position="1060,600" size="800,1" backgroundColor="#00505860"/>',
-	label("data", 1060, 612, 800, 360, 25),
+	label("data", 1060, 612, 800, 360, 27),
 )
 
 _PERSON = screen(
 	panel(40, 115, 1360, 870), label("fulldescription", 60, 125, 1320, 850, 28),
 	panel(1420, 115, 460, 870, "card"),
 	pixmap("cover", 1450, 135, 400, 600),
-	label("data", 1440, 750, 420, 230, 24, C_DIM),
+	label("data", 1440, 750, 420, 230, 26, C_DIM),
 	keys=("red", "yellow"),
 )
 
@@ -300,7 +331,7 @@ _REVIEWS = screen(
 	pixmap("cover", 705, 140, 150, 150),
 	label("author", 880, 140, 980, 50, 36, C_ACCENT, NOWRAP),
 	label("rating", 880, 195, 980, 44, 30, C_TEXT, NOWRAP),
-	label("date", 880, 245, 980, 40, 24, C_DIM, NOWRAP),
+	label("date", 880, 245, 980, 40, 27, C_DIM, NOWRAP),
 	'<eLabel position="705,305" size="1150,1" backgroundColor="#00505860"/>',
 	label("data", 705, 320, 1155, 650, 28),
 	label("empty", 680, 400, 1200, 300, 34, C_DIM, 'halign="center" valign="center"'),
@@ -314,7 +345,7 @@ _TRAILERS = screen(
 	panel(1302, 374, 96, 96, "play", name="play", z=2),
 	label("name", 840, 725, 1020, 90, 32, C_ACCENT),
 	label("meta", 840, 820, 1020, 40, 26, C_TEXT, NOWRAP),
-	label("data", 840, 868, 1020, 110, 24, C_DIM),
+	label("data", 840, 868, 1020, 110, 27, C_DIM),
 	keys=("red", "green"),
 )
 
@@ -348,20 +379,20 @@ _CACHE = {}
 
 
 def get_skin(name):
-	"""Skin XML scaled to the current OSD size, built (and its PNGs generated) once per size."""
-	key = (name, update_scale())
+	"""Skin XML scaled to the current OSD size, built (and its PNGs generated) once per OSD and font size."""
+	key = (name, update_scale(), TEXT_SCALE)
 	if key not in _CACHE:
-		_CACHE[key] = scale_skin(RAW_SKINS[name])
+		_CACHE[key] = scale_skin(RAW_SKINS[name].replace(CAST_STRIP, cast_strip()))
 	return _CACHE[key]
 
 
 def list_fonts():
 	"""Font sizes of the first and second list line at the current scale."""
-	return max(14, int(round(32 * FONT_FACTOR))), max(12, int(round(24 * FONT_FACTOR)))
+	return max(14, int(round(32 * FONT_FACTOR * TEXT_SCALE))), max(12, int(round(26 * FONT_FACTOR * TEXT_SCALE)))
 
 
 def item_height(two_lines=False):
-	return px(78 if two_lines else 46)
+	return px((82 if two_lines else 46) * TEXT_SCALE)
 
 
 update_scale()

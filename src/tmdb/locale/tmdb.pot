@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tmdb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:44+0100\n"
+"POT-Creation-Date: 2026-12-24 09:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,19 @@ msgstr ""
 msgid "'intern' uses the built-in key. You can enter your own v3 API key or v4 read access token from themoviedb.org"
 msgstr ""
 
+msgid "1080p (is downloaded first)"
+msgstr ""
+
+msgid "360p (starts at once)"
+msgstr ""
+
+msgid "720p (is downloaded first)"
+msgstr ""
+
 msgid "< >: image   CH+/-: 9 images"
+msgstr ""
+
+msgid "Above 360p the trailer is downloaded before it starts. This needs yt-dlp, ffmpeg and free space; without them the 360p stream is played"
 msgstr ""
 
 msgid "Aired"
@@ -147,7 +159,13 @@ msgstr ""
 msgid "Download and show the background image (disable on slow boxes)"
 msgstr ""
 
+msgid "Downloading trailer, please wait..."
+msgstr ""
+
 msgid "EIT file deleted!"
+msgstr ""
+
+msgid "EIT file saved!"
 msgstr ""
 
 msgid "Edit search"
@@ -175,6 +193,9 @@ msgid "Female"
 msgstr ""
 
 msgid "Filmography"
+msgstr ""
+
+msgid "Font size"
 msgstr ""
 
 msgid "Forward 9 images"
@@ -229,6 +250,9 @@ msgid "Language used for titles, descriptions and trailers"
 msgstr ""
 
 msgid "Language:"
+msgstr ""
+
+msgid "Larger"
 msgstr ""
 
 msgid "Last episode"
@@ -312,6 +336,9 @@ msgid "No trailer available."
 msgstr ""
 
 msgid "Non-binary"
+msgstr ""
+
+msgid "Normal"
 msgstr ""
 
 msgid "Official"
@@ -411,7 +438,19 @@ msgstr ""
 msgid "Runtime:"
 msgstr ""
 
+msgid "Save"
+msgstr ""
+
+msgid "Save backdrop as cover"
+msgstr ""
+
+msgid "Save description"
+msgstr ""
+
 msgid "Save description + cover + backdrop"
+msgstr ""
+
+msgid "Save description as EIT file"
 msgstr ""
 
 msgid "Save movie backdrop"
@@ -423,11 +462,20 @@ msgstr ""
 msgid "Save movie description"
 msgstr ""
 
+msgid "Save movie description as EIT file"
+msgstr ""
+
+msgid "Save picture as cover"
+msgstr ""
+
 #, python-format
 msgid "Search for %s ..."
 msgstr ""
 
 msgid "Search for Movie:"
+msgstr ""
+
+msgid "Search subtitles"
 msgstr ""
 
 msgid "Season"
@@ -478,13 +526,22 @@ msgstr ""
 msgid "Show details if single result"
 msgstr ""
 
+msgid "Show the logo of the movie or series instead of its title in the details screen"
+msgstr ""
+
 msgid "Show the photos of the main actors in the details screen"
+msgstr ""
+
+msgid "Show title logo"
 msgstr ""
 
 msgid "Similar"
 msgstr ""
 
 msgid "Similar movies"
+msgstr ""
+
+msgid "Size of the texts and lists in the screens of the plugin"
 msgstr ""
 
 msgid "Spoken languages"
@@ -497,6 +554,9 @@ msgid "Streaming:"
 msgstr ""
 
 msgid "Studio:"
+msgstr ""
+
+msgid "SubsSupport could not be opened."
 msgstr ""
 
 msgid "TMDB API Key:"
@@ -521,6 +581,12 @@ msgstr ""
 msgid "Teaser"
 msgstr ""
 
+msgid "The EIT file already exists. Overwrite it?"
+msgstr ""
+
+msgid "The EIT file could not be saved."
+msgstr ""
+
 msgid "The Movie Database gives detailed information about the selected program or movie."
 msgstr ""
 
@@ -542,10 +608,16 @@ msgstr ""
 msgid "Upcoming movies"
 msgstr ""
 
+msgid "Very large"
+msgstr ""
+
 msgid "Vignette"
 msgstr ""
 
 msgid "YouTube refused the stream."
+msgstr ""
+
+msgid "YouTube trailer quality"
 msgstr ""
 
 msgid "page "

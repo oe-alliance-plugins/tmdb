@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:44+0100\n"
+"POT-Creation-Date: 2026-12-24 09:24+0100\n"
 "PO-Revision-Date: 2026-12-20 12:00+0100\n"
 "Last-Translator: Lululla\n"
 "Language-Team: Italian <>\n"
@@ -22,8 +22,20 @@ msgstr ""
 msgid "'intern' uses the built-in key. You can enter your own v3 API key or v4 read access token from themoviedb.org"
 msgstr "'intern' usa la chiave integrata. Puoi inserire la tua chiave API v3 o il token di accesso v4 di themoviedb.org"
 
+msgid "1080p (is downloaded first)"
+msgstr ""
+
+msgid "360p (starts at once)"
+msgstr ""
+
+msgid "720p (is downloaded first)"
+msgstr ""
+
 msgid "< >: image   CH+/-: 9 images"
 msgstr "< >: immagine   CH+/-: 9 immagini"
+
+msgid "Above 360p the trailer is downloaded before it starts. This needs yt-dlp, ffmpeg and free space; without them the 360p stream is played"
+msgstr ""
 
 msgid "Aired"
 msgstr "In onda"
@@ -148,8 +160,14 @@ msgstr "Regia:"
 msgid "Download and show the background image (disable on slow boxes)"
 msgstr "Scarica e mostra l'immagine di sfondo (disattivare sui decoder lenti)"
 
+msgid "Downloading trailer, please wait..."
+msgstr ""
+
 msgid "EIT file deleted!"
 msgstr "File EIT eliminato!"
+
+msgid "EIT file saved!"
+msgstr ""
 
 msgid "Edit search"
 msgstr "Modifica ricerca"
@@ -177,6 +195,9 @@ msgstr ""
 
 msgid "Filmography"
 msgstr "Filmografia"
+
+msgid "Font size"
+msgstr ""
 
 msgid "Forward 9 images"
 msgstr "Avanti di 9 immagini"
@@ -231,6 +252,9 @@ msgstr "Lingua di titoli, trame e trailer"
 
 msgid "Language:"
 msgstr "Lingua:"
+
+msgid "Larger"
+msgstr ""
 
 msgid "Last episode"
 msgstr "Ultimo episodio"
@@ -316,6 +340,9 @@ msgid "No trailer available."
 msgstr "Nessun trailer disponibile."
 
 msgid "Non-binary"
+msgstr ""
+
+msgid "Normal"
 msgstr ""
 
 msgid "Official"
@@ -415,8 +442,20 @@ msgstr "Non confermato"
 msgid "Runtime:"
 msgstr "Durata:"
 
+msgid "Save"
+msgstr ""
+
+msgid "Save backdrop as cover"
+msgstr ""
+
+msgid "Save description"
+msgstr ""
+
 msgid "Save description + cover + backdrop"
 msgstr "Salva trama + copertina + sfondo"
+
+msgid "Save description as EIT file"
+msgstr ""
 
 msgid "Save movie backdrop"
 msgstr "Salva sfondo del film"
@@ -427,12 +466,21 @@ msgstr "Salva copertina del film"
 msgid "Save movie description"
 msgstr "Salva trama del film"
 
+msgid "Save movie description as EIT file"
+msgstr ""
+
+msgid "Save picture as cover"
+msgstr ""
+
 #, python-format
 msgid "Search for %s ..."
 msgstr "Ricerca di %s ..."
 
 msgid "Search for Movie:"
 msgstr "Cerca film o serie:"
+
+msgid "Search subtitles"
+msgstr ""
 
 msgid "Season"
 msgstr "Stagione"
@@ -482,14 +530,23 @@ msgstr "Mostra dettagli"
 msgid "Show details if single result"
 msgstr "Dettagli diretti con un solo risultato"
 
+msgid "Show the logo of the movie or series instead of its title in the details screen"
+msgstr ""
+
 msgid "Show the photos of the main actors in the details screen"
 msgstr "Mostra le foto degli attori principali nella scheda dettagli"
+
+msgid "Show title logo"
+msgstr ""
 
 msgid "Similar"
 msgstr "Simili"
 
 msgid "Similar movies"
 msgstr "Film simili"
+
+msgid "Size of the texts and lists in the screens of the plugin"
+msgstr ""
 
 msgid "Spoken languages"
 msgstr "Lingue parlate"
@@ -502,6 +559,9 @@ msgstr "Streaming:"
 
 msgid "Studio:"
 msgstr "Studio:"
+
+msgid "SubsSupport could not be opened."
+msgstr ""
 
 msgid "TMDB API Key:"
 msgstr "Chiave API TMDB:"
@@ -528,6 +588,12 @@ msgstr ""
 msgid "Teaser"
 msgstr "Teaser"
 
+msgid "The EIT file already exists. Overwrite it?"
+msgstr ""
+
+msgid "The EIT file could not be saved."
+msgstr ""
+
 msgid "The Movie Database gives detailed information about the selected program or movie."
 msgstr "The Movie Database fornisce informazioni dettagliate sul programma o film selezionato."
 
@@ -549,11 +615,17 @@ msgstr "Di tendenza oggi"
 msgid "Upcoming movies"
 msgstr "Prossime uscite"
 
+msgid "Very large"
+msgstr ""
+
 msgid "Vignette"
 msgstr "Vignette"
 
 msgid "YouTube refused the stream."
 msgstr "YouTube ha rifiutato lo stream."
+
+msgid "YouTube trailer quality"
+msgstr ""
 
 msgid "page "
 msgstr ""
