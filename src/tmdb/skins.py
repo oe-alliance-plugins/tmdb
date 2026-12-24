@@ -165,14 +165,14 @@ def _panel_tag(match):
 
 
 def _fit_font(match):
-	"""Larger text: labels for one or two lines grow up to their height only, the narrow ones of the cast strip not at all."""
+	"""Larger text: labels for one or two lines grow up to their height only, cast_strip() has its own sizes."""
 	tag = match.group(0)
-	width, height = (int(x) for x in search(r'\bsize="(\d+),(\d+)"', tag).groups())
+	height = int(search(r'\bsize="\d+,(\d+)"', tag).group(1))
 	normal = int(match.group(2))
 	size = int(round(normal * TEXT_SCALE))
 	if NOWRAP in tag:
 		size = max(normal, min(size, int(height * 0.8)))
-	elif width <= px(100):  # long names would break in the middle of the word
+	elif 'name="castname' in tag:
 		size = normal
 	elif height <= px(100):
 		size = max(normal, min(size, int(height / 2.8)))
@@ -264,9 +264,16 @@ _SEARCH = screen(
 	label("overview", 1160, 635, 700, 335, 27),
 )
 
-_CAST_STRIP = "\n\t".join(
-	pixmap(f"castpic{i}", 460 + i * 200, 848, 90, 135) + "\n\t" + label(f"castname{i}", 556 + i * 200, 848, 100, 135, 22, extra='valign="center"')
-	for i in range(7))
+def cast_strip():
+	"""Photos with name and role: the larger the text, the fewer people side by side."""
+	count, font, height = (6, 25, 136) if TEXT_SCALE < 1.1 else (5, 26, 139) if TEXT_SCALE < 1.25 else (4, 31, 126)
+	step = 1400 // count
+	return "\n\t".join(
+		pixmap(f"castpic{i}", 460 + i * step, 848, 90, 135) + "\n\t" + label(f"castname{i}", 556 + i * step, 846, step - 102, height, font)  # from the top: a long role is cut off, never the name
+		for i in range(count))
+
+
+CAST_STRIP = "<!-- cast strip -->"  # filled in by get_skin(), it depends on the font size
 
 _MOVIE = screen(
 	pixmap("titlelogo", 281, 16, 1259, 70, 1),  # instead of the title text, see TmdbScreenMovie.show_title()
@@ -287,7 +294,7 @@ _MOVIE = screen(
 	'<eLabel position="470,492" size="1390,1" backgroundColor="#00505860"/>',
 	label("fulldescription", 470, 502, 1390, 330, 27),
 	'<eLabel position="470,838" size="1390,1" backgroundColor="#00505860"/>',
-	_CAST_STRIP,
+	CAST_STRIP,
 )
 
 _CAST = screen(
@@ -375,7 +382,7 @@ def get_skin(name):
 	"""Skin XML scaled to the current OSD size, built (and its PNGs generated) once per OSD and font size."""
 	key = (name, update_scale(), TEXT_SCALE)
 	if key not in _CACHE:
-		_CACHE[key] = scale_skin(RAW_SKINS[name])
+		_CACHE[key] = scale_skin(RAW_SKINS[name].replace(CAST_STRIP, cast_strip()))
 	return _CACHE[key]
 
 

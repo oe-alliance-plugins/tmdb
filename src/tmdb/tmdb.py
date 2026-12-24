@@ -79,7 +79,7 @@ JS_RUNTIMES = (("deno", "deno"), ("node", "node"), ("bun", "bun"), ("quickjs", "
 MOVIE = "movie"
 TV = "tv"
 PERSON = "person"
-CAST_SLOTS = 7
+CAST_SLOTS = 6  # the skin shows fewer with a larger font
 THUMB_SLOTS = 9
 
 # list modes
@@ -1403,18 +1403,19 @@ class TmdbScreenMovie(TmdbBase, SaveFiles):
 			self["fsk"].setText(text)
 
 	def show_images(self, data):
+		# not shown yet: the file alone says nothing, the list can have loaded it after start()
 		if not exists(self.cover_name) and data.get(td.K_POSTER):
 			self.cover_name = f"{TEMP_DIR}{self.media}-{self.item_id}.jpg"
 			self.fetch_pic("cover", self.image_url(data[td.K_POSTER]), self.cover_name, NO_COVER)
-		elif not exists(self.cover_name):
-			self.show_pic("cover", NO_COVER)
-		if data.get(td.K_BACKDROP) and not exists(self.backdrop_name()):
+		elif "cover" not in self.picloads:
+			self.show_pic("cover", self.cover_name, NO_COVER)
+		if data.get(td.K_BACKDROP) and "backdrop" not in self.picloads:
 			self.show_backdrop(data[td.K_BACKDROP])
 
 	def show_cast(self, cast):
 		enabled = config.plugins.tmdb.castpics.value
 		for i in range(CAST_SLOTS):
-			person = cast[i] if enabled and i < len(cast) else None
+			person = cast[i] if enabled and i < len(cast) and self.has_widget(f"castname{i}") else None
 			if person:
 				self[f"castname{i}"].setText(f"{person['name']}\n{person['role']}".strip())
 				self.fetch_pic(f"castpic{i}", td.image_url(person["profile"], "w185"), f"{TEMP_DIR}person-{person['id']}-w185.jpg", NO_COVER_P)
